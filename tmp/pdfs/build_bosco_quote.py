@@ -28,7 +28,7 @@ TEXT = HexColor("#1E2420")
 
 W, H = A4
 M = 54
-TOTAL_PAGES = 6
+TOTAL_PAGES = 7
 
 S = {
     "kicker": ParagraphStyle("k", fontName="Arial-Bold", fontSize=8.5, textColor=GREEN, leading=11, spaceAfter=10),
@@ -148,21 +148,23 @@ story += [
          "WhatsApp. Détail en page 3.", "1 module", "120 000 XAF"],
         ["<b>C.</b> Composant WordPress de préparation et de publication sur les réseaux sociaux, "
          "avec génération assistée par IA. Détail en page 3.", "1 module", "180 000 XAF"],
+        ["<b>Optimisation de la fiche Google Business Profile</b> existante : informations, services, zones, "
+         "photos, liens vers le site et WhatsApp. Détail en page 4.", "1 fiche", "20 000 XAF"],
         ["<b>Hébergement WordPress :</b> 3 domaines .com vers le même site, hébergement cloud, SSL, "
          "sauvegardes, 3 e-mails, maintenance corrective de base. Détail en page 4.", "1re année", "OFFERT : 0 XAF"],
     ], [CW * 0.62, CW * 0.15, CW * 0.23]),
     Spacer(1, 12),
 ]
-tot = Table([[P("TOTAL À PAYER (MISE EN PLACE)", "totl"), P("600 000 XAF", "totr")]], colWidths=[CW * 0.6, CW * 0.4])
+tot = Table([[P("TOTAL À PAYER (MISE EN PLACE)", "totl"), P("620 000 XAF", "totr")]], colWidths=[CW * 0.6, CW * 0.4])
 tot.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), LIGHT), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                          ("LEFTPADDING", (0, 0), (-1, -1), 12), ("RIGHTPADDING", (0, 0), (-1, -1), 12),
                          ("TOPPADDING", (0, 0), (-1, -1), 12), ("BOTTOMPADDING", (0, 0), (-1, -1), 12)]))
 story += [
     tot, Spacer(1, 10),
-    P("Équivalent indicatif : 914,69 EUR (parité fixe 1 EUR = 655,957 XAF). Le montant contractuel est exprimé en XAF. "
+    P("Équivalent indicatif : 945,18 EUR (parité fixe 1 EUR = 655,957 XAF). Le montant contractuel est exprimé en XAF. "
       "<b>Récurrent :</b> hébergement offert la première année, puis 75 000 XAF/an à partir de la deuxième année. "
       "Les coûts d’utilisation de WhatsApp Business / API, des services d’IA et des réseaux sociaux restent à la "
-      "charge du Client et ne sont pas inclus. <b>Options mensuelles et ponctuelles facultatives en page 5</b>, "
+      "charge du Client et ne sont pas inclus. <b>Options mensuelles et ponctuelles facultatives en pages 5 et 6</b>, "
       "non comprises dans ce total.", "small"),
     Spacer(1, 10),
     P("Fiscalité : traitement applicable à confirmer avant facturation, sans modification unilatérale du total convenu. "
@@ -224,30 +226,30 @@ story += [
     Spacer(1, 4),
     P("Base de connaissances établie à partir des questions fréquentes fournies par BOSCO ; l’assistant ne donne que "
       "les prix indicatifs validés, jamais de prix ni de délai ferme. Limitation anti-abus et plafond de dépense IA "
-      "mensuel. Un robot répondant directement dans WhatsApp (API WhatsApp Business) est une option distincte.", "small"),
+      "mensuel. Les réponses automatiques à l’intérieur de WhatsApp ne sont pas incluses.", "small"),
     P("C. Publication sur les réseaux sociaux depuis WordPress (180 000 XAF)", "h2"),
     grid([
         ["FONCTION", "CE QUI EST MIS EN PLACE"],
         ["Création", "Publication préparée à partir d’un article ou d’une réalisation, avec ajout d’images et de hashtags."],
         ["Assistance IA", "Proposition de texte marketing adapté à chaque réseau, toujours modifiable avant envoi."],
         ["Diffusion", "Prévisualisation, programmation, publication après validation humaine, historique et alerte en cas d’échec."],
-        ["Réseaux", "Page Facebook et compte Instagram professionnel à la livraison ; LinkedIn, Google ou TikTok en option selon l’accès API."],
+        ["Réseaux", "Page Facebook et compte Instagram professionnel de BOSCO."],
         ["Évolution", "Structure conçue pour accueillir de nouveaux réseaux et fonctions, chiffrés à la demande."],
     ], [CW * 0.25, CW * 0.75]),
     Spacer(1, 4),
     P("Le Client fournit les accès administrateur à ses pages et comptes. Les règles et autorisations des plateformes "
       "peuvent limiter certaines fonctions ; aucune portée ni performance n’est garantie. La création de contenus "
-      "réguliers et la gestion des comptes sont proposées en option (page 5) ; la publicité n’est pas incluse.", "small"),
+      "réguliers, la gestion des comptes et la publicité sont proposées en option (page 5).", "small"),
     Spacer(1, 6),
     box(P("<b>Coûts externes non inclus</b> (comme précisé par le Client) : utilisation de WhatsApp Business / API, "
-          "services d’IA (consommation des modèles) et éventuels outils tiers. Ils sont réglés directement par le "
+          "services d’IA (consommation des modèles), budget publicitaire et éventuels outils tiers. Ils sont réglés directement par le "
           "Client, avec une estimation communiquée avant activation.", "small")),
     PageBreak(),
 ]
 
 # ---------------- Page 4 : hébergement ----------------
 story += [
-    P("HÉBERGEMENT ET MAINTENANCE", "kicker"),
+    P("HÉBERGEMENT, MAINTENANCE ET FICHE GOOGLE", "kicker"),
     P("Un site, trois adresses .com,<br/>la première année offerte.", "h1"),
     P("Les trois noms de domaine sont des portes d’entrée vers le même site.", "sub"),
     grid([
@@ -268,10 +270,15 @@ story += [
     Spacer(1, 10),
     P("Ce qui n’est pas compris", "h2"),
     P("Nouvelles pages, nouvelles fonctions, refonte graphique, rédaction de contenus et mises à jour éditoriales : "
-      "chiffrées séparément ou couvertes par les options de la page 5 si le Client les souscrit. "
+      "chiffrées séparément ou couvertes par les options des pages 5 et 6 si le Client les souscrit. "
       "Le renouvellement de l’an 2 est proposé avant échéance ; rien n’est reconduit sans accord. Le Client conserve "
       "la propriété de ses domaines, contenus et accès."),
-    Spacer(1, 10),
+    Spacer(1, 6),
+    P("Optimisation de la fiche Google (20 000 XAF)", "h2"),
+    P("Fiche Google Business Profile existante : catégories, services, zones desservies, horaires, description, photos "
+      "réelles, liens vers le site et WhatsApp. Accès propriétaire ou gestionnaire fourni par le Client ; aucune "
+      "validation, avis ou position garantis."),
+    Spacer(1, 6),
     P("Qui sommes-nous ?", "h2"),
     P("Dovasite est une agence de création web et de communication numérique, filiale de la société RAVKEN LLC ; "
       "ce n’est pas une activité freelance individuelle. L’équipe de production est basée à Ndogbong, Douala, "
@@ -303,11 +310,11 @@ def opt_table(rows):
 
 
 story += [
-    P("OPTIONS FACULTATIVES", "kicker"),
+    P("OPTIONS MENSUELLES FACULTATIVES", "kicker"),
     P("Faire vivre le site.", "h1"),
-    P("Cochez les options souhaitées. Elles ne s’ajoutent pas au total de 600 000 XAF et ne sont facturées que si "
+    P("Cochez les options souhaitées. Elles ne s’ajoutent pas au total de 620 000 XAF et ne sont facturées que si "
       "elles sont cochées. Une seule formule par rubrique.", "sub"),
-    P("Contenus pour les réseaux sociaux (mensuel)", "h2"),
+    P("Contenus pour les réseaux sociaux", "h2"),
     opt_table([
         ("Essentiel", "Par semaine : 1 visuel, 1 carrousel, 3 vidéos (5 créations).", "70 000 XAF/mois", False),
         ("Business", "Par semaine : 1 visuel, 2 carrousels, 4 vidéos (7 créations).", "100 000 XAF/mois", True),
@@ -316,41 +323,74 @@ story += [
     Spacer(1, 3),
     P("Créations communes aux réseaux, adaptées et programmées via le module C, après validation du Client. "
       "Tournage, budget publicitaire et modération non inclus sauf accord écrit.", "tiny"),
-    P("Articles de blog SEO (mensuel)", "h2"),
+    P("Articles de blog SEO", "h2"),
     opt_table([
         ("10 articles/mois", "Rédaction, mise en forme et publication sur le blog, en français et en anglais, "
          "mots-clés BTP et localités réelles.", "35 000 XAF/mois", True),
         ("20 articles/mois", "Même prestation, volume doublé.", "45 000 XAF/mois", False),
         ("30 articles/mois", "Même prestation, volume triplé.", "55 000 XAF/mois", False),
     ]),
-    P("Maintenance", "h2"),
+    P("Publicité Meta Ads (Facebook et Instagram)", "h2"),
+    opt_table([
+        ("Campagne de test", "Configuration 5 000 XAF par campagne + commission de 25 % du budget média brut.",
+         "5 000 XAF + 25 %", False),
+        ("Starter", "Budget conseillé jusqu’à 100 000 XAF/mois : paramétrage, ciblage, suivi, rapport mensuel.",
+         "30 000 XAF/mois", True),
+        ("Business", "Budget conseillé de 100 000 à 400 000 XAF/mois : prospection, reciblage, tests A/B, "
+         "deux rapports par mois.", "60 000 XAF/mois", False),
+    ]),
+    Spacer(1, 3),
+    P("Frais de gestion seuls : le budget média et les taxes de la plateforme s’ajoutent et sont réglés par le Client. "
+      "La commission de test ne se cumule pas avec un forfait mensuel. Aucun résultat garanti.", "tiny"),
+    P("Maintenance et pages", "h2"),
     opt_table([
         ("Maintenance mensuelle", "Surveillance, mises à jour, sécurité, 1 h de modifications simples par mois "
-         "et rapport mensuel, en plus de la maintenance corrective incluse dans l’hébergement.", "10 000 XAF/mois", True),
-        ("Intervention ponctuelle", "Modification ou intervention à la demande, sans abonnement.", "25 000 XAF/intervention", False),
-    ]),
-    P("Nouvelles pages", "h2"),
-    opt_table([
-        ("Page à l’unité", "Nouvelle page en français et en anglais ; prix confirmé avant réalisation selon la complexité.",
-         "5 000 à 25 000 XAF/page", False),
+         "et rapport, en plus de la maintenance corrective incluse dans l’hébergement.", "10 000 XAF/mois", True),
         ("Pack pages mensuel", "Jusqu’à 10 pages simples par mois, en français et en anglais.", "30 000 XAF/mois", False),
     ]),
     Spacer(1, 3),
-    P("Options mensuelles sans engagement de durée, payables en début de mois, résiliables avant le mois suivant. "
-      "Les ajouts de pages restent distincts de l’heure de modifications de la maintenance.", "tiny"),
+    P("Options mensuelles sans engagement de durée, payables en début de mois, résiliables avant le mois suivant.", "tiny"),
+    PageBreak(),
+    P("OPTIONS PONCTUELLES FACULTATIVES", "kicker"),
+    P("Compléter le projet à la demande.", "h1"),
+    P("Facturées à la commande, uniquement si elles sont cochées ; non comprises dans le total de 620 000 XAF.", "sub"),
+    P("Interventions et nouvelles pages", "h2"),
+    opt_table([
+        ("Intervention ponctuelle", "Modification ou intervention à la demande, sans abonnement.", "25 000 XAF/intervention", False),
+        ("Page à l’unité", "Nouvelle page en français et en anglais ; prix confirmé avant réalisation selon la complexité.",
+         "5 000 à 25 000 XAF/page", False),
+    ]),
+    P("Vidéos motion design", "h2"),
+    opt_table([
+        ("Vidéo 15 secondes", "Un format au choix, scénario, textes animés, musique, voix synthétique au choix.", "20 000 XAF", False),
+        ("Vidéo 30 secondes", "Même contenu ; idéale pour présenter BOSCO ou une réalisation.", "35 000 XAF", True),
+        ("Vidéo 60 secondes", "Même contenu, format long pour le site et les réseaux.", "60 000 XAF", False),
+    ]),
+    Spacer(1, 3),
+    P("À partir des photos et vidéos fournies par BOSCO. Deux séries de retours ; première version indicative en "
+      "3, 5 ou 7 jours ouvrés après acompte, contenus et scénario validé. Format supplémentaire : 5 000 à 10 000 XAF "
+      "(≤ 30 s) ou 20 000 XAF (60 s). Voix humaine et versions supplémentaires sur devis.", "tiny"),
+    P("Simulateur d’estimation", "h2"),
+    opt_table([
+        ("Simulateur en ligne", "Le visiteur choisit le type de travaux, la surface et le niveau de finition, et obtient "
+         "une estimation indicative en FCFA, EUR ou USD, transmise avec sa demande de devis. Barème fourni par BOSCO.",
+         "50 000 XAF", False),
+    ]),
+    Spacer(1, 3),
+    P("L’estimation affichée reste indicative ; seul le devis établi par BOSCO après étude engage l’entreprise.", "tiny"),
     PageBreak(),
 ]
 
-# ---------------- Page 6 : conditions ----------------
+# ---------------- Page 7 : conditions ----------------
 story += [
     P("CONDITIONS ET ACCEPTATION", "kicker"),
     P("Un paiement en deux étapes.<br/>Un délai de 5 semaines.", "h1"),
     P("Les coordonnées de paiement seront communiquées avant le premier règlement.", "sub"),
     grid([
         ["ÉCHÉANCE", "PART", "MONTANT"],
-        ["Au lancement", "50 %", "300 000 XAF"],
-        ["Après réception", "50 %", "300 000 XAF"],
-        ["TOTAL", "100 %", "600 000 XAF"],
+        ["Au lancement", "50 %", "310 000 XAF"],
+        ["Après réception", "50 %", "310 000 XAF"],
+        ["TOTAL", "100 %", "620 000 XAF"],
     ], [CW * 0.55, CW * 0.18, CW * 0.27], bold_last=True),
     Spacer(1, 6),
     P("Calendrier et réception", "h2"),
@@ -363,7 +403,7 @@ story += [
     Spacer(1, 8),
     field("Moyen et coordonnées de paiement convenus"),
     Spacer(1, 8),
-    field("Options facultatives retenues (page 5)"),
+    field("Options facultatives retenues (pages 5 et 6)"),
     Spacer(1, 8),
     two_fields("Client : nom, qualité, lieu et date", "RAVKEN LLC : lieu et date"),
     Spacer(1, 8),
