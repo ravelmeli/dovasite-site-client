@@ -158,7 +158,7 @@ story += [
     P("Fiscalité : taxes applicables ou régime à confirmer avant émission pour paiement, sans modification "
       "unilatérale du total convenu.", "small"),
     Spacer(1, 6),
-    P("Échéances : 100 000 XAF au lancement, puis 30 000 XAF après réception du site (page 2). Les mois suivants "
+    P("Échéances : 70 000 XAF au lancement, puis 60 000 XAF après réception du site (page 2). Les mois suivants "
       "d’animation, le domaine et l’hébergement à partir de la deuxième année sont hors total initial. Budget "
       "publicitaire, vidéos motion design et prises de vue non compris.", "small"),
     Spacer(1, 10),
@@ -174,8 +174,8 @@ story += [
     P("Les coordonnées de paiement seront communiquées avant le premier règlement.", "sub"),
     grid([
         ["ÉCHÉANCE", "DÉTAIL", "MONTANT"],
-        ["Au lancement", "Acompte site 50 % (30 000) + premier mois réseaux sociaux (70 000)", "100 000 XAF"],
-        ["Après réception du site", "Solde site 50 %", "30 000 XAF"],
+        ["Au lancement", "Acompte : lancement du site et des réseaux sociaux", "70 000 XAF"],
+        ["Après réception du site", "Solde", "60 000 XAF"],
         ["TOTAL", "", "130 000 XAF"],
     ], [CW * 0.27, CW * 0.52, CW * 0.21], bold_last=True),
     P("Site vitrine Starter (60 000 XAF)", "h2"),
