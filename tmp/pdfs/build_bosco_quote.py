@@ -142,8 +142,9 @@ story += [
         ["DÉSIGNATION", "QTÉ", "MONTANT"],
         ["<b>A.</b> Refonte complète du site WordPress, jusqu’à 15 pages, responsive, SEO technique et local, "
          "formulaire de devis. Détail en page 2.", "1 forfait", "250 000 XAF"],
-        ["<b>Option multilingue :</b> français et anglais, détection automatique de la langue et du pays, "
-         "WhatsApp international, prix indicatifs convertis en FCFA, EUR et USD.", "1 forfait", "50 000 XAF"],
+        ["<b>Option multilingue :</b> français et anglais validés, traduction automatique dans la langue du "
+         "téléphone du visiteur (plus de 100 langues), WhatsApp international, prix convertis en FCFA, EUR et USD.",
+         "1 forfait", "70 000 XAF"],
         ["<b>B.</b> Assistant conversationnel IA sur le site, qualification des prospects et relais vers "
          "WhatsApp. Détail en page 3.", "1 module", "120 000 XAF"],
         ["<b>C.</b> Composant WordPress de préparation et de publication sur les réseaux sociaux, "
@@ -155,16 +156,16 @@ story += [
     ], [CW * 0.62, CW * 0.15, CW * 0.23]),
     Spacer(1, 12),
 ]
-tot = Table([[P("TOTAL À PAYER (MISE EN PLACE)", "totl"), P("620 000 XAF", "totr")]], colWidths=[CW * 0.6, CW * 0.4])
+tot = Table([[P("TOTAL À PAYER (MISE EN PLACE)", "totl"), P("640 000 XAF", "totr")]], colWidths=[CW * 0.6, CW * 0.4])
 tot.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), LIGHT), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                          ("LEFTPADDING", (0, 0), (-1, -1), 12), ("RIGHTPADDING", (0, 0), (-1, -1), 12),
                          ("TOPPADDING", (0, 0), (-1, -1), 12), ("BOTTOMPADDING", (0, 0), (-1, -1), 12)]))
 story += [
     tot, Spacer(1, 10),
-    P("Équivalent indicatif : 945,18 EUR (parité fixe 1 EUR = 655,957 XAF). Le montant contractuel est exprimé en XAF. "
+    P("Équivalent indicatif : 975,67 EUR (parité fixe 1 EUR = 655,957 XAF). Le montant contractuel est exprimé en XAF. "
       "<b>Récurrent :</b> hébergement offert la première année, puis 75 000 XAF/an à partir de la deuxième année. "
-      "Les coûts d’utilisation de WhatsApp Business / API, des services d’IA et des réseaux sociaux restent à la "
-      "charge du Client et ne sont pas inclus. <b>Options mensuelles et ponctuelles facultatives en pages 5 et 6</b>, "
+      "Les coûts d’utilisation de WhatsApp Business / API, des services d’IA, des réseaux sociaux et l’abonnement "
+      "éventuel de l’outil de traduction automatique restent à la charge du Client et ne sont pas inclus. <b>Options mensuelles et ponctuelles facultatives en pages 5 et 6</b>, "
       "non comprises dans ce total.", "small"),
     Spacer(1, 10),
     P("Fiscalité : traitement applicable à confirmer avant facturation, sans modification unilatérale du total convenu. "
@@ -177,7 +178,7 @@ story += [
 story += [
     P("A. PÉRIMÈTRE DU SITE", "kicker"),
     P("Un site WordPress pensé<br/>pour générer des demandes.", "h1"),
-    P("Jusqu’à 15 pages, en français et en anglais, avec formulaire de devis et contacts directs.", "sub"),
+    P("Jusqu’à 15 pages, dans la langue de chaque visiteur, avec formulaire de devis et contacts directs.", "sub"),
     grid([
         ["PAGE / RUBRIQUE", "CONTENU PRÉVU"],
         ["Accueil premium", "Accroche, métiers, réalisations phares, chiffres et références confirmés, appels à l’action devis et WhatsApp."],
@@ -195,18 +196,17 @@ story += [
     Spacer(1, 8),
     P("Multilingue et international", "h2"),
     P("Français et anglais sur l’ensemble des pages ; traduction anglaise réalisée par Dovasite et validée par le "
-      "Client sous 5 jours ouvrés. Langue proposée selon le navigateur et le pays du visiteur, sans redirection forcée, "
-      "avec sélecteur manuel. Prix indicatifs « à partir de » saisis en FCFA par BOSCO et affichés dans la devise du "
+      "Client sous 5 jours ouvrés. Plus de 100 autres langues en traduction automatique non relue : le site "
+      "s’affiche directement dans la langue du téléphone du visiteur, avec sélecteur manuel. Prix indicatifs « à partir de » saisis en FCFA par BOSCO et affichés dans la devise du "
       "visiteur : EUR à parité fixe, USD au taux mis à jour chaque jour, avec la mention « conversion indicative ». "
-      "Un seul numéro WhatsApp au format international, message prérempli dans la langue de la page. "
-      "Autre langue : 20 000 XAF par langue sur ce périmètre."),
+      "Un seul numéro WhatsApp au format international, message prérempli dans la langue de la page."),
     P("Intégration, SEO et réseaux", "h2"),
     P("Site adapté aux ordinateurs, tablettes et téléphones ; vitesse, titres, descriptions, balisage, plan du site, "
       "liens vers les réseaux sociaux et mots-clés BTP liés aux métiers et zones réellement desservies. Prise en main "
       "de WordPress d’une heure à distance. Aucun classement ni volume de demandes n’est garanti."),
-    Spacer(1, 6),
-    P("Pas de boutique, de paiement en ligne ni d’espace client. Les photos doivent représenter des chantiers réels "
-      "ou être identifiées comme illustrations ; références, certifications et chiffres sont confirmés avant publication.", "small"),
+    Spacer(1, 3),
+    P("Pas de boutique, de paiement en ligne ni d’espace client. Photos de chantiers réels ou identifiées comme "
+      "illustrations ; références et chiffres confirmés avant publication.", "small"),
     PageBreak(),
 ]
 
@@ -218,7 +218,7 @@ story += [
     P("B. WhatsApp et assistant conversationnel (120 000 XAF)", "h2"),
     grid([
         ["FONCTION", "CE QUI EST MIS EN PLACE"],
-        ["Assistant IA", "Fenêtre de discussion sur le site, en français et en anglais : questions fréquentes, présentation des services."],
+        ["Assistant IA", "Fenêtre de discussion sur le site, dans la langue du visiteur : questions fréquentes, présentation des services."],
         ["Qualification", "Type de chantier, localisation, surface, délai, budget et devise ; coordonnées recueillies avec consentement."],
         ["Suivi des prospects", "Demandes enregistrées dans WordPress (consultables et exportables) et notifiées à une adresse e-mail."],
         ["Relais WhatsApp", "Bouton « Continuer sur WhatsApp » avec le résumé de la demande prérempli, vers le numéro de BOSCO."],
@@ -242,7 +242,7 @@ story += [
       "réguliers, la gestion des comptes et la publicité sont proposées en option (page 5).", "small"),
     Spacer(1, 6),
     box(P("<b>Coûts externes non inclus</b> (comme précisé par le Client) : utilisation de WhatsApp Business / API, "
-          "services d’IA (consommation des modèles), budget publicitaire et éventuels outils tiers. Ils sont réglés directement par le "
+          "services d’IA (consommation des modèles), abonnement de traduction automatique, budget publicitaire et éventuels outils tiers. Ils sont réglés directement par le "
           "Client, avec une estimation communiquée avant activation.", "small")),
     PageBreak(),
 ]
@@ -312,7 +312,7 @@ def opt_table(rows):
 story += [
     P("OPTIONS MENSUELLES FACULTATIVES", "kicker"),
     P("Faire vivre le site.", "h1"),
-    P("Cochez les options souhaitées. Elles ne s’ajoutent pas au total de 620 000 XAF et ne sont facturées que si "
+    P("Cochez les options souhaitées. Elles ne s’ajoutent pas au total de 640 000 XAF et ne sont facturées que si "
       "elles sont cochées. Une seule formule par rubrique.", "sub"),
     P("Contenus pour les réseaux sociaux", "h2"),
     opt_table([
@@ -353,7 +353,7 @@ story += [
     PageBreak(),
     P("OPTIONS PONCTUELLES FACULTATIVES", "kicker"),
     P("Compléter le projet à la demande.", "h1"),
-    P("Facturées à la commande, uniquement si elles sont cochées ; non comprises dans le total de 620 000 XAF.", "sub"),
+    P("Facturées à la commande, uniquement si elles sont cochées ; non comprises dans le total de 640 000 XAF.", "sub"),
     P("Interventions et nouvelles pages", "h2"),
     opt_table([
         ("Intervention ponctuelle", "Modification ou intervention à la demande, sans abonnement.", "25 000 XAF/intervention", False),
@@ -388,9 +388,9 @@ story += [
     P("Les coordonnées de paiement seront communiquées avant le premier règlement.", "sub"),
     grid([
         ["ÉCHÉANCE", "PART", "MONTANT"],
-        ["Au lancement", "50 %", "310 000 XAF"],
-        ["Après réception", "50 %", "310 000 XAF"],
-        ["TOTAL", "100 %", "620 000 XAF"],
+        ["Au lancement", "50 %", "320 000 XAF"],
+        ["Après réception", "50 %", "320 000 XAF"],
+        ["TOTAL", "100 %", "640 000 XAF"],
     ], [CW * 0.55, CW * 0.18, CW * 0.27], bold_last=True),
     Spacer(1, 6),
     P("Calendrier et réception", "h2"),
