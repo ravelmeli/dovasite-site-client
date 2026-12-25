@@ -122,3 +122,9 @@ Masquer le panier de l'en-tête tant que la commande passe par WhatsApp.
 - Liste des poussins et aliments, avec les prix.
 - Liens Facebook et TikTok.
 - Informations légales (section 1).
+
+## Panier, boutique et fiches produits (mis en ligne le 25/12/2026)
+- Panier (996) : ancienne version dans le brouillon 8596 « Panier (ancienne version) ».
+- Boutique (458), catégories (464), fiches produits (475) : le style est dans le CSS du kit, bloc « Boutique, catégories et fiches produits ». Retirer ce bloc rend l'ancien style. Anciens contenus : `tmp/prolitcam/elementor/boutique-ancienne.json`.
+- Textes et mesures des fiches avant correction : `tmp/prolitcam/elementor/produits-avant.json`.
+- Boutique : 12 produits par page (option `wpr_woo_shop_ppp`, absente auparavant).
