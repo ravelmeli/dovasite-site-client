@@ -20,7 +20,7 @@ const p=document.createElement('button');p.type='button';p.className='pl-bp';p.t
 const mq=A('.pl-mq .elementor-widget');for(const e of mq){const h=Q('.elementor-heading-title',e);if(!h)continue;const t=h.textContent.trim();h.textContent='';for(let i=0;i<3;i++){const s=document.createElement('span');s.textContent=t;if(i)s.setAttribute('aria-hidden','true');h.append(s)}}
 /* Poussins */
 const ages=A('.pl-a3 button'),ty=Q('#pl-ty'),qt=Q('#pl-qt'),ms=Q('#pl-ms'),rs=Q('.pl-rs a');
-if(ages.length&&ty&&qt&&ms&&rs){const maj=()=>{const g=Q('b',ages.find(x=>x.getAttribute('aria-pressed')==='true')).textContent,t=`Bonjour Prolitcam, je souhaite réserver des poussins. Type : ${ty.value}. Âge : ${g}. Quantité : ${qt.value||'…'}.`;ms.textContent=t;rs.href=wa(t)};
+if(ages.length&&ty&&qt&&ms&&rs){const maj=()=>{const g=Q('b',ages.find(x=>x.getAttribute('aria-pressed')==='true')).textContent,t=`Bonjour Prolitcam, je souhaite réserver des poussins. Type : ${ty.value}. Âge : ${g}. Quantité : ${qt.value||'…'}`;ms.textContent=t;rs.href=wa(t)};
 for(const g of ages)g.onclick=()=>{for(const x of ages)x.setAttribute('aria-pressed',x===g);maj()};ty.oninput=qt.oninput=maj;maj()}
 /* Formulaire : ouvre WhatsApp, rien n'est enregistré sur le site */
 document.addEventListener('submit',e=>{const f=e.target;if(!f.closest||!f.closest('.pl-form'))return;e.preventDefault();e.stopImmediatePropagation();const v=k=>(Q('#form-field-'+k,f)||{}).value||'';window.open(wa(`Bonjour Prolitcam, je suis ${v('nom')} (${v('ville')}). Besoin : ${v('besoin')}. ${v('message')}`),'_blank','noopener')},true);
