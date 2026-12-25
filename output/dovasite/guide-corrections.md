@@ -19,10 +19,11 @@ Les scripts utilisés sont dans `tmp/dovasite/`.
 - Pages légales, liens des réseaux sociaux, adresses réelles des 4 autres projets.
 - Page « Note » publiée mais vide. Vitesse sur téléphone (55/100 le 25 décembre). Titres H1.
 
-## Méga menu « Services » (installé en mode caché le 25 décembre 2026)
+## Méga menu « Services » (en ligne depuis le 25 décembre 2026)
 - **Modèle Elementor :** « Méga menu Services » (n° 2682). Textes, liens et images s'y modifient.
 - **Module :** `wp-content/mu-plugins/dovasite-menu.php`. **Page Services :** partie « Tous nos services » (16 services avec prix ou « Sur devis »).
-- **Visible par les visiteurs ?** Non, tant que l'option `dv_menu_actif` vaut 0. Lien d'essai : `https://dovasite.com/?dvmenu=1`.
+- **Visible par les visiteurs ?** Oui (`dv_menu_actif` = 1). Mettre 0 et vider le cache le cache de nouveau, ainsi que la partie « Tous nos services ».
+- **Aussi changé :** « Votre site dès 7 jours » en bas de page, carte Domaine « Inclus la première année dès l'offre Vitrine ».
 - **Déjà en ligne :** phrases de travail retirées (Accueil, À propos), bouton « Découvrir les services » vers la page Services, nouveaux choix dans le formulaire de contact.
-- **Retour en arrière :** `dv_avant_menu` (pages 7, 13, 1612 et 1845 avant l'installation), `dv_avant_menu_prix` (menu, page Services et module avant l'ajout des prix).
-- **Reste à faire :** envoyer la correction du défilement des liens (prête et testée, pas encore en ligne), puis activer le menu après accord.
+- **Retour en arrière :** `dv_avant_menu` (pages 7, 13, 1612 et 1845 avant l'installation), `dv_avant_menu_prix` (menu, page Services et module avant l'ajout des prix), `dv_avant_activation` (page Services, pied de page et module avant l'activation).
+- **Contrôle du 25 décembre :** 7 pages, 16 liens sur ordinateur et téléphone, aucun débordement.
