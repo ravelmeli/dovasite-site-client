@@ -34,7 +34,7 @@ rd=lambda f:open(D+'/'+f).read()
 js=rd('page.js');HOME='https://prolitcam.com/'
 P=[]
 TOP=[C('pl-top',C('pl-w',C('pl-bar',I('logo','pl-logo',link_to='custom',link=lk(HOME)),
- W('icon-list','pl-nav',view='inline',icon_list=[rep({'text':t,'link':lk(u),'selected_icon':{'value':'','library':''}}) for t,u in [('Services',HOME+'#services'),('Produits',HOME+'#produits'),('Poussins',HOME+'#poussins'),('Pourquoi nous',HOME+'#pourquoi'),('Contact',HOME+'#contact')]]),
+ W('icon-list','pl-nav',view='inline',icon_list=[rep({'text':t,'link':lk(u),'selected_icon':{'value':'','library':''}}) for t,u in [('Services',HOME+'#services'),('Produits',HOME+'#produits'),('Boutique',HOME+'shop-grocery-store-v1/'),('Poussins',HOME+'#poussins'),('Pourquoi nous',HOME+'#pourquoi'),('Contact',HOME+'#contact')]]),
  Bt('691 46 48 74',wa('Bonjour Prolitcam, je souhaite un renseignement.')),HT('<details><summary>Menu</summary><div></div></details>\n<script>\n/* PROLITCAM : menu. Ne pas supprimer. */\n'+rd('header.js')+'</script>','pl-menu'))),tag='header',name='En-tête')]
 P.append(C('pl-hero',C('pl-im',bg='hero',name='Photo de la bannière'),C('pl-w',
  H(f'<span class="pl-ln"><span>Votre élevage</span></span> <span class="pl-ln"><span>grandit <img class="pl-pill" src="{M["oeufs"][1]}" alt=""> ici</span></span>','h1',typography_typography='custom',typography_font_family='Rethink Sans'),
@@ -77,11 +77,46 @@ P.append(C('pl-s pl-ct',C('pl-w',C('',tag('Contact'),H('Parlons de votre élevag
  W('form','pl-form',form_name='Contact accueil (vers WhatsApp)',form_fields=[fld('nom','text','Nom','50'),fld('ville','text','Ville','50'),fld('besoin','select','Besoin',field_options="Aliments et matières premières\nPoussins\nMatériel d'élevage\nProjet d'élevage\nCommande en gros"),fld('message','textarea','Message',rows=4,placeholder='Quantité, date souhaitée, questions')],button_text='Continuer sur WhatsApp',submit_actions=['save-to-database'],show_labels='true')),tag='section',id='contact',name='Contact'))
 FOOT=[C('pl-foot',C('pl-w',C('pl-ft',C('',I('logo'),T('Ensemble pour un élevage rentable et durable.')),
  C('',H('Produits','h3'),T(ul('<a href="https://prolitcam.com/collections/matiere-premiere/">Matières premières</a>','<a href="https://prolitcam.com/collections/materiel-delevage/">Matériel d\'élevage</a>','<a href="https://prolitcam.com/#poussins">Poussins</a>'))),
- C('',H('Prolitcam','h3'),T(ul('<a href="https://prolitcam.com/a-propos-de-nous/">À propos</a>','<a href="https://prolitcam.com/#services">Services</a>','<a href="https://prolitcam.com/blog/">Blog</a>'))),
+ C('',H('Prolitcam','h3'),T(ul('<a href="https://prolitcam.com/a-propos-de-nous/">À propos</a>','<a href="https://prolitcam.com/#services">Services</a>','<a href="https://prolitcam.com/blog/">Blog</a>','<a href="https://prolitcam.com/contact/">Contact</a>'))),
  C('',H('Nous joindre','h3'),T(ul('<a href="'+wa("Bonjour Prolitcam, j'ai une question.")['url']+'" target="_blank" rel="noopener">WhatsApp : 691 46 48 74</a>','<a href="mailto:contact@prolitcam.com">contact@prolitcam.com</a>','Marché B, Bafoussam')))),
  C('pl-end',T('© 2026 Prolitcam SARL. Site créé par RAVKEN LLC.'))),H('Prolitcam','div','pl-nm'),tag='footer',name='Pied de page')]
 P.append(C('',Bt('Commander sur WhatsApp',wa('Bonjour Prolitcam, je souhaite passer une commande.'),'pl-btn pl-wa'),HT('<a class="pl-up" href="#accueil" aria-label="Retour en haut"><span>↑</span></a><div class="pl-cu" aria-hidden="true"></div>\n<script>\n/* PROLITCAM : animations et messages WhatsApp. Ne pas supprimer ce bloc. */\n'+js+'</script>'),name='Animations (ne pas supprimer)'))
+IDS={'apropos':815,'contact':816}
+import re
+def trim(css,els,pid):
+    """Garde seulement les styles des classes utilisées dans la page."""
+    used=set(re.findall(r'pl-[a-z0-9]+',json.dumps(els)+js))
+    if 'pl-form' in used:used.add('pl-fm')
+    def ok(sel):
+        c=re.findall(r'\.(pl-[a-z0-9]+)',sel);return all(x in used for x in c)
+    def run(t):
+        o='';k=0
+        while k<len(t):
+            j=t.find('{',k)
+            if j<0:o+=t[k:];break
+            d=1;e=j+1
+            while d:d+={'{':1,'}':-1}.get(t[e],0);e+=1
+            h,body=t[k:j],t[j+1:e-1];bare=re.sub(r'/\*.*?\*/','',h,flags=re.S).strip()
+            if bare.startswith('@media'):
+                x=run(body);o+=h+'{'+x+'}' if x.strip() else ''
+            elif bare.startswith('@') or ok(bare) or any(ok(y) for y in re.split(r',(?![^(]*\))',bare)):o+=t[k:e]
+            k=e
+        return o
+    return re.sub(r'\n\s*\n+','\n',run(css)).replace('8524',str(pid))
+hero=lambda k,tg,h,p,b:C('pl-hero pl-mini',C('pl-im',bg=k,name='Photo de la bannière'),C('pl-w',H(h,'h1'),C('pl-hs',T(p,'pl-lead'),b)),tag='section',id='accueil',name='Bannière')
+cta=lambda t,m:Bt(t,wa(m),'pl-btn pl-cta')
+ending=next(x for x in P if x['settings'].get('_title','').startswith('Animations'))
+contact=next(x for x in P if x['settings'].get('_element_id')=='contact')
+CO=[hero('lapin','Contact','Parlons de votre élevage','Aliments, poussins, matériel ou projet : dites-nous ce dont vous avez besoin.',cta('Écrire sur WhatsApp',"Bonjour Prolitcam, j'ai une question.")),
+ json.loads(json.dumps(contact,ensure_ascii=False).replace('Parlons de votre élevage','Nos coordonnées').replace('Contact accueil','Page Contact')),
+ C('pl-s',C('pl-w',hd('Nous trouver','Au Marché B, à Bafoussam',Bt("Ouvrir l'itinéraire",lk('https://www.google.com/maps/search/?api=1&query='+quote('Marché B, Bafoussam, Cameroun'),True),'pl-btn pl-rv')),W('google_maps','pl-map',address='Marché B, Bafoussam, Cameroun',zoom={'unit':'px','size':15,'sizes':[]},title='Carte du Marché B à Bafoussam')),tag='section',name='Carte'),ending]
+AP=[hero('mission','À propos','Aux côtés des éleveurs','Prolitcam SARL fournit aliments, poussins, matériel et conseils à Bafoussam.',cta('Nous écrire sur WhatsApp','Bonjour Prolitcam, je souhaite un renseignement.')),
+ C('pl-s',C('pl-w pl-ab',C('pl-l',tag('Qui sommes-nous'),H('Tout pour votre élevage, au même endroit',cls='pl-rv'),C('pl-ph pl-cl',C('pl-px',bg='mat',name='Photo 1'))),
+  C('pl-rr',C('pl-ph pl-cl',C('pl-px',bg='ferme',name='Photo 2')),T("<p>Prolitcam SARL est installée au Carrefour Printemps, Marché B, à Bafoussam. Nous accompagnons les éleveurs de volailles, de porcs et de lapins.</p><p style=\"margin-top:14px\">Matières premières, poussins, matériel, conseils : vous avez un seul interlocuteur, avant et après l'achat.</p>",'pl-rv'),Bt('Voir la boutique',lk('https://prolitcam.com/shop-grocery-store-v1/'),'pl-btn pl-rv'))),tag='section',name='Qui sommes-nous'),
+ C('pl-s pl-pale',C('pl-w',hd('Notre métier','Ce que nous faisons pour vous'),C('pl-sv',row('Aliments','Matières premières, additifs et service de mélange.','palmiste'),row('Poussins','Chair et pondeuses, à 1, 21 ou 45 jours.','oeufs'),row('Matériel','Abreuvoirs, mangeoires, caisses de transport et grillage.','mangeoire'),row('Accompagnement','Étude, installation, conseils et suivi de votre projet.','lapin'))),tag='section',name='Notre métier'),
+ C('pl-s pl-ct',C('pl-w',C('',tag('Notre mission'),H('Aider chaque éleveur à réussir durablement',cls='pl-rv'),T(ul('Des produits fiables','Des conseils pratiques','Un service de proximité'),'pl-li')),C('pl-pic pl-cl',bg='abreuvoir',name='Photo mission')),tag='section',name='Notre mission'),
+ C('pl-s',C('pl-w pl-end2',tag('Votre projet'),H('Parlons de votre élevage',cls='pl-rv'),C('pl-two',Bt('Écrire sur WhatsApp',wa("Bonjour Prolitcam, je souhaite parler de mon projet d'élevage."),'pl-btn'),Bt('Page contact',lk('https://prolitcam.com/contact/'),'pl-btn pl-o'))),tag='section',name='Appel final'),ending]
 def cnt(e):return 1+sum(map(cnt,e['elements']))
-for nm,X in (('page',P),('header',TOP),('footer',FOOT)):
+for nm,X in (('page',P),('header',TOP),('footer',FOOT),('apropos',AP),('contact',CO)):
     for p in X:p['isInner']=False
-    f=f'{sys.argv[2]}/{nm}.json';json.dump({'elements':X,'settings':{'template':'elementor_canvas','custom_css':rd(nm+'.css')}},open(f,'w'),ensure_ascii=False);print(nm,sum(map(cnt,X)),'éléments',os.path.getsize(f)//1024,'KB')
+    f=f'{sys.argv[2]}/{nm}.json';json.dump({'elements':X,'settings':{'template':'elementor_canvas','custom_css':trim(rd('page.css')+rd('pages.css').replace('selector','.elementor-8524'),X,IDS[nm]) if nm in IDS else rd(nm+'.css')}},open(f,'w'),ensure_ascii=False);print(nm,sum(map(cnt,X)),'éléments',os.path.getsize(f)//1024,'KB')

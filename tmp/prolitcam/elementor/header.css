@@ -45,6 +45,10 @@ body:not(.home) .elementor-8539{min-height:108px}
 .elementor-8539 .pl-menu details>div{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border-radius:16px;padding:8px 20px;box-shadow:0 18px 40px #0004}
 .elementor-8539 .pl-menu details>div a{display:block;color:var(--pl-ink);font-weight:500;padding:14px 0;border-bottom:1px solid var(--pl-ln);text-decoration:none}
 .elementor-8539 .pl-menu details>div a:last-child{border:0}
+.elementor-8539 .pl-nav .elementor-icon-list-items{flex-wrap:nowrap}
+.elementor-8539 .pl-nav .elementor-icon-list-item{white-space:nowrap}
+.elementor-8539 .pl-bar .pl-btn{flex:none;white-space:nowrap}
+@media(max-width:1240px){.elementor-8539 .pl-bar{gap:14px}.elementor-8539 .pl-nav .elementor-icon-list-items{gap:0}.elementor-8539 .pl-nav .elementor-icon-list-items>.elementor-icon-list-item{margin-inline:0}.elementor-8539 .pl-nav .elementor-icon-list-item>a{padding:9px 11px;font-size:16px}}
 @media(max-width:960px){.elementor-8539 .pl-nav,.elementor-8539 .pl-bar .pl-btn{display:none}.elementor-8539 .pl-menu{display:block;width:auto;margin-left:auto}}
 @media(max-width:640px){body:not(.home) .elementor-8539{min-height:86px}.elementor-8539 .pl-top{top:10px}.elementor-8539 .pl-top>.pl-w{--padding-left:14px;--padding-right:14px}.elementor-8539 .pl-logo img{height:48px}}
 @media(max-width:782px){.admin-bar .elementor-8539 .pl-top{top:56px}}

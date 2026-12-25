@@ -1,0 +1,13 @@
+/* Pages intérieures */
+selector .pl-mini{min-height:clamp(380px,58vh,540px)}
+selector .pl-mini>.pl-w{--padding-top:90px;--padding-bottom:44px}
+selector .pl-mini h1.elementor-heading-title{font-size:clamp(38px,6vw,86px);max-width:15ch}
+selector .pl-mini .pl-im{background-position:center 42%}
+selector .pl-map iframe{display:block;width:100%;height:440px;border:0;border-radius:24px}
+selector .pl-end2{text-align:center;align-items:center}
+selector .pl-end2 .pl-tag{align-self:center}
+selector .pl-two{flex-flow:row wrap;justify-content:center;gap:12px;margin-top:30px}
+selector .pl-ct .pl-g{align-items:center}
+selector .pl-ct .pl-li li{padding:14px 0;border-top:1px solid #ffffff4d;font-size:18px}
+selector .pl-ct .pl-li{margin-top:30px}
+@media(max-width:640px){selector .pl-mini{min-height:420px}selector .pl-mini .pl-im{background-size:cover;background-position:center}selector .pl-mini::after{background:linear-gradient(#1a1d1033,#1a1d10e0 78%)}selector .pl-mini>.pl-w{--padding-top:120px;--padding-bottom:28px}selector .pl-map iframe{height:340px}selector .pl-two .pl-btn,selector .pl-two .elementor-button{width:100%}}
