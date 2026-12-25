@@ -33,7 +33,7 @@ Plus il est âgé, plus quelqu'un d'autre a déjà payé ce travail : le chauffa
 [[mini|Quels âges sont disponibles en ce moment ?|Bonjour Prolitcam, quels âges de poussins avez-vous en ce moment, et à quel prix ?]]
 
 ## Le tableau pour comparer
-[[table|Critère;1 jour;21 jours;45 jours|Prix d'achat;Le plus bas;Moyen;Le plus élevé|Chauffage;Indispensable;Selon le climat;Rarement|Risque de pertes;Élevé;Moyen;Plus faible|Surveillance;Jour et nuit;Régulière;Quotidienne|Pour qui ?;Éleveur équipé;Débutant;Peu de temps]]
+[[table|Critère;1 jour;21 jours;45 jours|Prix d'achat;Le plus bas;Moyen;Le plus élevé|Chauffage;Obligatoire;Selon le climat;Rarement|Risque de pertes;Élevé;Moyen;Plus faible|Surveillance;Jour et nuit;Régulière;Quotidienne|Pour qui ?;Éleveur équipé;Débutant;Peu de temps]]
 
 ## Comparer le vrai coût, pas seulement le prix
 Pour savoir si un sujet plus âgé vaut son prix, ajoutez au poussin d'un jour tout ce qu'il aurait coûté chez vous :
