@@ -10,11 +10,11 @@
 
 ## Revenir en arrière
 Les anciennes valeurs sont dans la table des options de WordPress :
-`dv_avant_corrections_1`, `dv_avant_lien_whatsapp`, `dv_avant_retouches_1`, `dv_avant_francais`, `dv_avant_telephone`, `dv_avant_avocat` (ordre des projets).
+`dv_avant_corrections_1`, `dv_avant_lien_whatsapp`, `dv_avant_retouches_1`, `dv_avant_francais`, `dv_avant_telephone`, `dv_avant_avocat` (ordre des projets), `dv_avant_formulaires`.
 Le petit module `wp-content/mu-plugins/dovasite-francais.php` traduit les commentaires et la recherche de la FAQ : le supprimer annule son effet.
 Les scripts utilisés sont dans `tmp/dovasite/`.
 
 ## Reste à faire
-- Adresse qui reçoit les formulaires : l'adresse administrateur est sur un sous-domaine sans messagerie déclarée (pas de MX). À confirmer.
+- Formulaires : réglés sur contact@dovasite.com (script `formulaires.php`), message d'essai à confirmer.
 - Pages légales, liens des réseaux sociaux, adresses réelles des 4 autres projets.
 - Page « Note » publiée mais vide. Vitesse sur téléphone (55/100 le 25 décembre). Titres H1.
