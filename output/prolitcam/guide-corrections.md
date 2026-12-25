@@ -128,3 +128,8 @@ Masquer le panier de l'en-tête tant que la commande passe par WhatsApp.
 - Boutique (458), catégories (464), fiches produits (475) : le style est dans le CSS du kit, bloc « Boutique, catégories et fiches produits ». Retirer ce bloc rend l'ancien style. Anciens contenus : `tmp/prolitcam/elementor/boutique-ancienne.json`.
 - Textes et mesures des fiches avant correction : `tmp/prolitcam/elementor/produits-avant.json`.
 - Boutique : 12 produits par page (option `wpr_woo_shop_ppp`, absente auparavant).
+
+## Rank Math (25/12/2026)
+- Réglages et textes : `tmp/prolitcam/seo/rankmath.py`. Anciens réglages copiés dans l'option WordPress `pl_rankmath_sauvegarde`.
+- Pages non indexées : Panier, Passer à la caisse, Compte, Avis Client. Modèles et menus retirés du plan du site.
+- Redirection 301 : `/home-grocery-store-v1/` vers l'accueil.
