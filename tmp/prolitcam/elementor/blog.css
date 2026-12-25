@@ -1,0 +1,37 @@
+/* Blog et articles */
+:is(.blog,.category,.tag,.single-post) .main-container{max-width:1240px;margin:0 auto;padding:56px 24px 96px;font-family:var(--pl-f,"Rethink Sans",sans-serif);color:var(--pl-ink)}
+.blog .main-container::before{content:"Conseils d'élevage";display:block;font-size:clamp(38px,5vw,64px);line-height:1.05;font-weight:600;letter-spacing:-.03em;margin-bottom:36px}
+:is(.blog,.category,.tag,.single-post) .main-container :is(h1,h2,h3){font-family:inherit;color:var(--pl-ink);letter-spacing:-.02em;line-height:1.15;font-weight:600}
+:is(.blog,.category,.tag,.single-post) .main-container .post-media img{display:block;width:100%;height:100%;object-fit:cover;border-radius:22px}
+.main-container .post-categories a{display:inline-block;padding:5px 12px;border:1px solid var(--pl-ln);border-radius:8px;font-size:14px;color:var(--pl-ox);text-decoration:none}
+.main-container .post-meta,.main-container .post-meta a{color:var(--pl-mute);font-size:15px;text-decoration:none}
+/* Liste */
+:is(.blog,.category,.tag) .re-theme-post{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:40px;padding:16px;margin:0 0 24px;background:var(--pl-pale);border:0;border-radius:32px}
+:is(.blog,.category,.tag) .post-media{grid-row:1/4;aspect-ratio:3/2}
+:is(.blog,.category,.tag) .post-header{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:16px;padding:24px 16px 0 0}
+:is(.blog,.category,.tag) .main-container .post-title{font-size:clamp(26px,2.6vw,38px);margin:0}
+:is(.blog,.category,.tag) .post-title a{color:inherit;text-decoration:none;pointer-events:none}
+:is(.blog,.category,.tag) .post-content{padding:16px 16px 0 0;color:var(--pl-mute);font-size:17px;line-height:1.6}
+:is(.blog,.category,.tag) .post-footer{align-self:end;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:24px 16px 12px 0;border:0}
+:is(.blog,.category,.tag) .main-container .read-more{border:0;padding:0;margin:0;background:none}
+:is(.blog,.category,.tag) .read-more a{display:inline-block;padding:14px 22px;background:var(--pl-sun);border:0;border-radius:14px;color:var(--pl-ink);font-weight:600;text-decoration:none}
+:is(.blog,.category,.tag) .read-more a::first-letter{text-transform:uppercase}
+:is(.blog,.category,.tag) .read-more a::after{content:"";position:absolute;inset:0;border-radius:32px}
+/* Article */
+.single-post .main-container{max-width:868px}
+.single-post .post-media{aspect-ratio:1200/628;margin-bottom:36px}
+.single-post .main-container .post-title{font-size:clamp(32px,4.6vw,54px);margin:0 0 20px}
+.single-post .post-header .post-meta{margin:14px 0 32px}
+.single-post .post-content{font-size:18px;line-height:1.7;color:var(--pl-mute)}
+.single-post .main-container .post-content h2{font-size:clamp(24px,2.6vw,32px);margin:44px 0 14px}
+.single-post .post-content p{margin:0 0 18px}
+.single-post .post-content a{color:var(--pl-ox);font-weight:600;text-decoration:underline}
+.single-post .post-footer{border:0;margin:0;padding:0}
+.single-post .post-author{display:none}
+.single-post .comments-area{margin-top:56px;padding:32px;background:var(--pl-pale);border-radius:28px}
+.single-post .comment-form :is(textarea,input:not([type=checkbox]):not([type=submit])){display:block;width:100%;margin-top:6px;padding:13px 15px;border:1px solid var(--pl-ol);border-radius:12px;background:#fff;font:inherit;box-sizing:border-box}
+.single-post .comment-form p{margin:0 0 16px}
+.single-post .comment-form textarea{height:150px}
+.single-post .comment-form-cookies-consent{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.single-post .comment-form .submit{padding:14px 22px;background:var(--pl-od);border:0;border-radius:14px;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+@media(max-width:960px){:is(.blog,.category,.tag,.single-post) .main-container{padding:28px 16px 64px}.blog .main-container::before{margin-bottom:22px}:is(.blog,.category,.tag) .re-theme-post{display:block;padding:12px;border-radius:26px}:is(.blog,.category,.tag) .post-header,:is(.blog,.category,.tag) .post-content{padding:18px 8px 0}:is(.blog,.category,.tag) .post-footer{padding:20px 8px 10px}.single-post .post-media{margin-bottom:24px}.single-post .post-content{font-size:17px}.single-post .comments-area{padding:22px 16px}}
