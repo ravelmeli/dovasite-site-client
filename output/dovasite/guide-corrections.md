@@ -32,3 +32,11 @@ Les scripts utilisés sont dans `tmp/dovasite/`.
 - **Page n° 2684**, en brouillon : invisible pour les visiteurs. Adresse prévue : `/creation-de-site-internet-cameroun/`. Aperçu (connecté au site) : `https://dovasite.com/?page_id=2684&preview=true`.
 - **Image ajoutée :** n° 2683 (Prolitcam sur téléphone). Les styles sont dans le CSS personnalisé de la page.
 - **Avant de publier :** savoir si les sites d'avocat, de restaurant et de boutique sont de vrais projets ; décider du nombre de corrections ; relier la page au menu et à la page Services.
+
+## Page « Création de site internet au Cameroun » : version interactive en ligne
+
+- Page 2684, en ligne : https://dovasite.com/creation-de-site-internet-cameroun/ (reliée au menu Services et à la page Services).
+- Tout le contenu est dans un seul bloc HTML Elementor. Sources : `tmp/dovasite/page-creation/v3/` (`page.html`, `page.css`, `page.js`, `images/`). Envoi : `tmp/dovasite/page-creation/remplacer.php`.
+- Les textes des 5 métiers, les questions et le mur de sites se modifient dans `page.js`. Les prix des packs se modifient dans `page.html`, et aussi dans les réponses de `page.js`.
+- Images ajoutées à la médiathèque : 2686 à 2694.
+- Retour en arrière : option WordPress `dv_avant_page_v3` (contenu, réglages, modèle de page et texte de l'ancienne version). Les liens d'avant la publication sont dans `dv_avant_publication`.
