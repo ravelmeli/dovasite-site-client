@@ -14,7 +14,7 @@
 :is(.blog,.category,.tag) .post-content{padding:16px 16px 0 0;color:var(--pl-mute);font-size:17px;line-height:1.6}
 :is(.blog,.category,.tag) .post-footer{align-self:end;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:0;padding:24px 16px 12px 0;border:0}
 :is(.blog,.category,.tag) .main-container .read-more{border:0;padding:0;margin:0;background:none}
-:is(.blog,.category,.tag) .read-more a{display:inline-block;padding:14px 22px;background:var(--pl-sun);border:0;border-radius:14px;color:var(--pl-ink);font-weight:600;text-decoration:none}
+:is(.blog,.category,.tag) .read-more a{display:inline-block;text-transform:none;padding:14px 22px;background:var(--pl-sun);border:0;border-radius:14px;color:var(--pl-ink);font-weight:600;text-decoration:none}
 :is(.blog,.category,.tag) .read-more a::first-letter{text-transform:uppercase}
 :is(.blog,.category,.tag) .read-more a::after{content:"";position:absolute;inset:0;border-radius:32px}
 /* Article */
@@ -27,7 +27,7 @@
 .single-post .post-content p{margin:0 0 18px}
 .single-post .post-content a{color:var(--pl-ox);font-weight:600;text-decoration:underline}
 .single-post .post-footer{border:0;margin:0;padding:0}
-.single-post .post-author{display:none}
+.single-post .post-author,.single-post .post-author a{color:var(--pl-mute);font-size:15px;text-decoration:none}
 .single-post .comments-area{margin-top:56px;padding:32px;background:var(--pl-pale);border-radius:28px}
 .single-post .comment-form :is(textarea,input:not([type=checkbox]):not([type=submit])){display:block;width:100%;margin-top:6px;padding:13px 15px;border:1px solid var(--pl-ol);border-radius:12px;background:#fff;font:inherit;box-sizing:border-box}
 .single-post .comment-form p{margin:0 0 16px}
