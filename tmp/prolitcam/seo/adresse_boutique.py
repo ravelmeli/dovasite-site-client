@@ -1,0 +1,9 @@
+"""Boutique : /shop-grocery-store-v1/ devient /boutique/, liens mis à jour et redirection 301."""
+import json,sys
+code=r'''$a = 'shop-grocery-store-v1'; $b = 'boutique'; $o = []; if (get_post_field('post_name', 995) !== $a) { return 'Adresse deja changee, rien modifie'; }
+$r = wp_update_post(['ID' => 995, 'post_name' => $b], true); if (is_wp_error($r) || get_post_field('post_name', 995) !== $b) { return 'Adresse refusee'; }
+$f = function ($v) use (&$f, $a, $b) { return is_array($v) ? array_map($f, $v) : (is_string($v) ? str_replace($a, $b, $v) : $v); };
+foreach ([996, 815, 8539, 7991] as $i) { $m = get_post_meta($i, '_elementor_data', true); if ($m && strpos(is_string($m) ? $m : wp_json_encode($m), $a) !== false) { update_post_meta($i, '_elementor_data', wp_slash($f($m))); } $c = get_post_field('post_content', $i); if (strpos($c, $a) !== false) { wp_update_post(['ID' => $i, 'post_content' => wp_slash(str_replace($a, $b, $c))]); } $m = get_post_meta($i, '_elementor_data', true); $o[$i] = [get_post_status($i), strpos((is_string($m) ? $m : wp_json_encode($m)) . get_post_field('post_content', $i), $a) === false, is_string($m) && $m ? is_array(json_decode($m, true)) : 'tableau']; }
+$o['redir'] = \RankMath\Redirections\DB::add(['url_to' => 'https://prolitcam.com/boutique/$1', 'header_code' => '301', 'status' => 'active', 'sources' => [['pattern' => '^shop-grocery-store-v1/?(.*)$', 'comparison' => 'regex', 'ignore' => '']]]);
+\Elementor\Plugin::$instance->files_manager->clear_cache(); \RankMath\Sitemap\Cache::invalidate_storage(); delete_option('rewrite_rules'); $o['url'] = [get_permalink(995), wc_get_page_permalink('shop')]; return $o;'''
+json.dump({'code':code,'novamira_review':{'attention':5,'summary':'Changes the shop address to /boutique/, updates its links and redirects the old address, as the site owner asked.','request_id':'bt2'}},open(sys.argv[1]+'/bt.json','w'))
