@@ -69,31 +69,36 @@ Modèle de lien (remplacer le nom du produit) :
 `https://wa.me/237691464874?text=Bonjour%20Prolitcam%2C%20je%20souhaite%20commander%20%3A%20Mangeoire`
 
 ## 4. Nouveau design dans Elementor
-Référence visuelle : `maquette-accueil.html`.
+Référence visuelle : `maquette-accueil-v2.html` (la version 1 reste disponible pour comparaison).
 
 **Réglages globaux** (Réglages du site > Couleurs et Typographie)
 
 | Élément | Valeur |
 |---|---|
 | Bleu nuit (titres, bandeaux) | #0A1452 |
-| Vert (boutons) | #7AB51D, texte #0B1A02 |
-| Bleu (liens) | #1A56E8 |
-| Vert pâle (fonds) | #EEF6DF |
-| Rouge (prix) | #D8261C |
-| Police | Archivo, 800 pour les titres, 400 pour le texte |
+| Jaune (boutons, cartes fortes) | #FCC902, texte #070D38 |
+| Vert (icônes, sur-titres) | #2F7D1B |
+| Crème (cartes, fonds) | #FFFBE9 |
+| Police principale | Poppins, 600 pour les titres, 400 pour le texte |
+| Sur-titres manuscrits | Kaushan Script, 23 px |
+| Arrondis | 22 px pour les cartes, 34 px pour les bandeaux |
 
 **Sections de l'accueil, dans l'ordre**
 
 | Section | À utiliser |
 |---|---|
-| En-tête fixe | Royal Theme Builder > Header + Sticky Section |
-| Bannière | Conteneur avec image de fond, titre H1, deux boutons |
-| Trois besoins | Trois conteneurs cliquables avec image de fond |
-| Matériel, matières premières | Royal Woo Grid, 4 colonnes (2 sur mobile), filtré par catégorie |
-| Poussins | Conteneur en deux colonnes, liste et bouton WhatsApp |
-| Services, trois étapes | Titres et textes simples |
-| Contact | Image, coordonnées et boutons |
+| En-tête et bannière | Royal Theme Builder > Header, puis conteneur avec image de fond et coins bas arrondis |
+| Trois tuiles vertes, carte jaune | Conteneurs avec marge haute négative (-62 px et -130 px) ; remettre la carte à 0 sur tablette et mobile |
+| Produits | Royal Woo Grid, 4 colonnes (2 sur mobile), 8 produits |
+| Poussins | Trois cartes, puis grande image avec marge haute de -70 px |
+| Services | Six boîtes à icône, 3 colonnes |
+| Comment commander | Photo détourée (PNG transparent) sur bloc jaune, liste à icônes |
+| Votre demande | Image de fond et formulaire jaune qui déborde de 60 px |
+| Équipements, conseils, marques | Trois images cliquables, article du blog, noms de marques |
+| Pied de page | Royal Theme Builder > Footer |
 | Bouton fixe mobile | Extension Click to Chat, déjà installée |
+
+Le formulaire de la maquette ouvre WhatsApp avec le message rédigé. Dans Elementor, il faut un petit script (widget HTML), ou un formulaire classique envoyé par e-mail.
 
 Masquer le panier de l'en-tête tant que la commande passe par WhatsApp.
 
