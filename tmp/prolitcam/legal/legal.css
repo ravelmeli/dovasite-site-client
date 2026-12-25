@@ -1,0 +1,12 @@
+/* Pages légales */
+.main-container:has(.pl-legal){max-width:868px;margin:0 auto;padding:56px 24px 96px;font-family:var(--pl-f);color:var(--pl-ink)}
+.main-container:has(.pl-legal) .page-title{margin:0 0 28px;font-family:inherit;font-size:clamp(34px,5vw,58px);font-weight:600;line-height:1.06;letter-spacing:-.03em;color:var(--pl-ink)}
+.pl-legal :is(p,li){font-family:var(--pl-f);font-size:18px;line-height:1.65;color:var(--pl-mute)}
+.pl-legal p{margin:0 0 16px}
+.pl-legal h2{margin:42px 0 12px;font-family:var(--pl-f);font-size:clamp(23px,2.6vw,30px);font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--pl-ink)}
+.pl-legal ul{margin:0 0 18px;padding-left:22px}
+.pl-legal li{margin:0 0 8px}
+.pl-legal strong{color:var(--pl-ink);font-weight:600}
+.pl-legal a{color:var(--pl-ox);font-weight:600;text-decoration:underline;overflow-wrap:anywhere}
+.pl-legal .pl-manque{padding:2px 8px;border-radius:6px;background:var(--pl-sun);color:var(--pl-ink)}
+@media(max-width:700px){.main-container:has(.pl-legal){padding:28px 16px 64px}.pl-legal :is(p,li){font-size:17px}}
