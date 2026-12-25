@@ -1,5 +1,7 @@
 /* PROLITCAM : couleurs du site, à changer ici une seule fois */
 selector{--ol:#8b9271;--od:#646b4b;--ox:#474d31;--sun:#fff3a3;--pale:#f4f3ee;--ink:#181a12;--mute:#55584a;--ln:#d3d5c6;--r:18px;--e:cubic-bezier(.2,.75,.2,1);--f:"Rethink Sans",Arial,sans-serif;margin:0;background:#fff;color:var(--mute);font:400 17px/1.6 var(--f);overflow-x:clip}
+/* Ancien en-tête et ancien pied de page (modèles Royal Addons) masqués sur cette page seulement */
+selector>.elementor[data-elementor-post-type="wpr_templates"]{display:none!important}
 /* Base */
 selector .e-con{--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;--row-gap:0px;--column-gap:0px;min-width:0}
 selector .elementor-widget{margin:0;min-width:0}
