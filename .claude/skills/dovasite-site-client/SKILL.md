@@ -11,6 +11,7 @@ Utiliser cette compétence pour les demandes liées au dossier **Site client**. 
 - [Dossiers clients](references/dossiers-clients.md) : savoir quel exemple reprendre et distinguer les choix propres à chaque client.
 - [Offres et documents](references/offres-et-documents.md) : tarifs de référence, variantes et méthode de production.
 - [Contrats et collaboration](references/contrats-et-collaboration.md) : identifier les contrats, retrouver les règles de partage et la clause de manquements après la vente.
+- Site Prolitcam (prolitcam.com) : utiliser la compétence `prolitcam-site`, dans le dossier voisin.
 
 ## Reprendre un travail
 
