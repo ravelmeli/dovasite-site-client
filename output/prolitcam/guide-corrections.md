@@ -7,6 +7,10 @@ Numéro à utiliser partout : **+237 691 46 48 74**.
 >
 > Couleurs : olive #8B9271, olive foncé #646B4B, olive profond #474D31, jaune pâle #FFF3A3, fond #F4F3EE, texte #181A12. Police : Rethink Sans (Google Fonts).
 
+> **Mise en ligne du 25/12/2026.** Nouvel accueil (page 8524), en-tête (modèle Royal 8539) et pied de page (modèle Royal 8540) actifs sur tout le site. Couleurs et police : Elementor > Réglages du site > CSS personnalisé.
+>
+> Retour en arrière : remettre la page d'accueil n° 41 (Réglages > Lecture), puis réactiver « Grocery Store V1 Header » (441) et « Grocery Store V1 Footer » (452) dans Royal Addons > Theme Builder, condition « tout le site ». Ces éléments ont été conservés.
+
 ## 0. Avant de commencer
 1. Faire une sauvegarde complète (fichiers + base de données).
 2. Travailler sur une copie de test (staging) si l'hébergeur le permet.

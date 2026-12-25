@@ -1,4 +1,4 @@
-"""Construit la page Elementor : python3 build.py <media.json> <sortie.json>"""
+"""Construit l'accueil, l'en-tête et le pied de page : python3 build.py <media.json> <dossier_sortie>"""
 import sys,json,hashlib,os
 from urllib.parse import quote
 D=os.path.dirname(os.path.abspath(__file__));N=json.load(open(sys.argv[1]));U='https://prolitcam.com/wp-content/uploads/'
@@ -30,11 +30,12 @@ tag=lambda t:H(t,'span','pl-tag pl-rv')
 rep=lambda i:{'_id':nid(),**i}
 HT=lambda h,cls='':W('html',cls,html=h)
 ART='https://prolitcam.com/comment-reussir-elevage-lapins-cameroun/'
-css=open(D+'/page.css').read();js=open(D+'/page.js').read()
+rd=lambda f:open(D+'/'+f).read()
+js=rd('page.js');HOME='https://prolitcam.com/'
 P=[]
-P.append(C('pl-top',C('pl-w',C('pl-bar',I('logo','pl-logo',link_to='custom',link=lk('#accueil')),
- W('icon-list','pl-nav',view='inline',icon_list=[rep({'text':t,'link':lk(u),'selected_icon':{'value':'','library':''}}) for t,u in [('Services','#services'),('Produits','#produits'),('Poussins','#poussins'),('Pourquoi nous','#pourquoi'),('Contact','#contact')]]),
- Bt('691 46 48 74',wa('Bonjour Prolitcam, je souhaite un renseignement.')),HT('<details><summary>Menu</summary><div></div></details>','pl-menu'))),tag='header',name='En-tête'))
+TOP=[C('pl-top',C('pl-w',C('pl-bar',I('logo','pl-logo',link_to='custom',link=lk(HOME)),
+ W('icon-list','pl-nav',view='inline',icon_list=[rep({'text':t,'link':lk(u),'selected_icon':{'value':'','library':''}}) for t,u in [('Services',HOME+'#services'),('Produits',HOME+'#produits'),('Poussins',HOME+'#poussins'),('Pourquoi nous',HOME+'#pourquoi'),('Contact',HOME+'#contact')]]),
+ Bt('691 46 48 74',wa('Bonjour Prolitcam, je souhaite un renseignement.')),HT('<details><summary>Menu</summary><div></div></details>\n<script>\n/* PROLITCAM : menu. Ne pas supprimer. */\n'+rd('header.js')+'</script>','pl-menu'))),tag='header',name='En-tête')]
 P.append(C('pl-hero',C('pl-im',bg='hero',name='Photo de la bannière'),C('pl-w',
  H(f'<span class="pl-ln"><span>Votre élevage</span></span> <span class="pl-ln"><span>grandit <img class="pl-pill" src="{M["oeufs"][1]}" alt=""> ici</span></span>','h1',typography_typography='custom',typography_font_family='Rethink Sans'),
  C('pl-hs',T('Aliments, poussins, matériel et conseils pour vos volailles, porcs et lapins.','pl-lead'),Bt('Commander sur WhatsApp',wa('Bonjour Prolitcam, je souhaite passer une commande.'),'pl-btn pl-cta')),
@@ -74,13 +75,13 @@ P.append(C('pl-s',C('pl-w pl-fq',C('',tag('Questions fréquentes'),H('Avant de c
 fld=lambda i,t,l,w='100',**k:rep({'custom_id':i,'field_type':t,'field_label':l,'required':'true','width':w,**k})
 P.append(C('pl-s pl-ct',C('pl-w',C('',tag('Contact'),H('Parlons de votre élevage',cls='pl-rv'),T(ul('<span>Adresse</span><b>Carrefour Printemps, Marché B, Bafoussam</b>','<span>Horaires</span><b>Lundi au samedi, 8 h à 18 h</b>','<span>Téléphone</span><b><a href="tel:+237691464874">+237 691 46 48 74</a></b>','<span>E-mail</span><b><a href="mailto:contact@prolitcam.com">contact@prolitcam.com</a></b>'),'pl-dl')),
  W('form','pl-form',form_name='Contact accueil (vers WhatsApp)',form_fields=[fld('nom','text','Nom','50'),fld('ville','text','Ville','50'),fld('besoin','select','Besoin',field_options="Aliments et matières premières\nPoussins\nMatériel d'élevage\nProjet d'élevage\nCommande en gros"),fld('message','textarea','Message',rows=4,placeholder='Quantité, date souhaitée, questions')],button_text='Continuer sur WhatsApp',submit_actions=['save-to-database'],show_labels='true')),tag='section',id='contact',name='Contact'))
-P.append(C('pl-foot',C('pl-w',C('pl-ft',C('',I('logo'),T('Ensemble pour un élevage rentable et durable.')),
- C('',H('Produits','h3'),T(ul('<a href="https://prolitcam.com/collections/matiere-premiere/">Matières premières</a>','<a href="https://prolitcam.com/collections/materiel-delevage/">Matériel d\'élevage</a>','<a href="#poussins">Poussins</a>'))),
- C('',H('Prolitcam','h3'),T(ul('<a href="https://prolitcam.com/a-propos-de-nous/">À propos</a>','<a href="#services">Services</a>','<a href="https://prolitcam.com/blog/">Blog</a>'))),
+FOOT=[C('pl-foot',C('pl-w',C('pl-ft',C('',I('logo'),T('Ensemble pour un élevage rentable et durable.')),
+ C('',H('Produits','h3'),T(ul('<a href="https://prolitcam.com/collections/matiere-premiere/">Matières premières</a>','<a href="https://prolitcam.com/collections/materiel-delevage/">Matériel d\'élevage</a>','<a href="https://prolitcam.com/#poussins">Poussins</a>'))),
+ C('',H('Prolitcam','h3'),T(ul('<a href="https://prolitcam.com/a-propos-de-nous/">À propos</a>','<a href="https://prolitcam.com/#services">Services</a>','<a href="https://prolitcam.com/blog/">Blog</a>'))),
  C('',H('Nous joindre','h3'),T(ul('<a href="'+wa("Bonjour Prolitcam, j'ai une question.")['url']+'" target="_blank" rel="noopener">WhatsApp : 691 46 48 74</a>','<a href="mailto:contact@prolitcam.com">contact@prolitcam.com</a>','Marché B, Bafoussam')))),
- C('pl-end',T('© 2026 Prolitcam SARL. Site créé par RAVKEN LLC.'))),H('Prolitcam','div','pl-nm'),tag='footer',name='Pied de page'))
+ C('pl-end',T('© 2026 Prolitcam SARL. Site créé par RAVKEN LLC.'))),H('Prolitcam','div','pl-nm'),tag='footer',name='Pied de page')]
 P.append(C('',Bt('Commander sur WhatsApp',wa('Bonjour Prolitcam, je souhaite passer une commande.'),'pl-btn pl-wa'),HT('<a class="pl-up" href="#accueil" aria-label="Retour en haut"><span>↑</span></a><div class="pl-cu" aria-hidden="true"></div>\n<script>\n/* PROLITCAM : animations et messages WhatsApp. Ne pas supprimer ce bloc. */\n'+js+'</script>'),name='Animations (ne pas supprimer)'))
-for p in P:p['isInner']=False
-json.dump({'elements':P,'settings':{'template':'elementor_canvas','custom_css':css}},open(sys.argv[2],'w'),ensure_ascii=False)
 def cnt(e):return 1+sum(map(cnt,e['elements']))
-print(sum(map(cnt,P)),'éléments,',os.path.getsize(sys.argv[2])//1024,'KB')
+for nm,X in (('page',P),('header',TOP),('footer',FOOT)):
+    for p in X:p['isInner']=False
+    f=f'{sys.argv[2]}/{nm}.json';json.dump({'elements':X,'settings':{'template':'elementor_canvas','custom_css':rd(nm+'.css')}},open(f,'w'),ensure_ascii=False);print(nm,sum(map(cnt,X)),'éléments',os.path.getsize(f)//1024,'KB')

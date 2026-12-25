@@ -5,9 +5,6 @@ document.documentElement.classList.add('pljs');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=matchMedia('(max-width:960px)'),mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
 /* Apparitions */
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});for(const e of A('.pl-rv,.pl-cl'))io.observe(e);
-/* Menu du téléphone : reprend les liens du menu principal */
-const mb=Q('.pl-menu details>div'),top=Q('.pl-top');
-if(mb){for(const a of A('.pl-nav a')){const c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent.trim();c.onclick=()=>mb.parentElement.open=false;mb.append(c)}}
 /* Produits : bouton Commander et prix sur demande si aucun prix n'est saisi */
 for(const li of A('.pl-prod li.product')){const t=Q('.woocommerce-loop-product__title',li),b=Q('a.button',li);if(!t)continue;const n=t.textContent.trim();
 if(b){b.textContent='Commander';b.href=wa(`Bonjour Prolitcam, je souhaite commander : ${n}. Quantité : … Ville : …`);b.target='_blank';b.rel='noopener';b.setAttribute('aria-label','Commander : '+n)}
@@ -28,14 +25,13 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.closest||!f.closes
 const sl=Q('.pl-sl');if(sl){sl.tabIndex=0;sl.setAttribute('role','region');sl.setAttribute('aria-label','Galerie');const go=d=>sl.scrollBy({left:d*440,behavior:calm?'auto':'smooth'});const p=Q('#pl-pv'),n=Q('#pl-nx');if(p)p.onclick=()=>go(-1);if(n)n.onclick=()=>go(1);
 if(mouse){let dn=null;sl.addEventListener('dragstart',e=>e.preventDefault());sl.onpointerdown=e=>{if(e.pointerType==='mouse'){dn=[e.clientX,sl.scrollLeft];sl.classList.add('drag');sl.setPointerCapture(e.pointerId)}};sl.onpointermove=e=>{if(dn)sl.scrollLeft=dn[1]-(e.clientX-dn[0])};sl.onpointerup=sl.onpointercancel=()=>{dn=null;sl.classList.remove('drag')}}}
 /* Défilement */
-const px=A('.pl-px'),im=Q('.pl-im'),fill=Q('.pl-fill>.elementor-widget-container'),up=Q('.pl-up'),bar=Q('.pl-wa'),cta=Q('.pl-cta');let last=0,q=0;
-const tick=()=>{q=0;const y=scrollY,H=innerHeight,M=Math.max(1,document.documentElement.scrollHeight-H);if(top)top.classList.toggle('up',y>last&&y>500);last=y;if(up){up.style.setProperty('--pg',y/M*100+'%');up.classList.toggle('on',y>H)}if(bar&&cta)bar.classList.toggle('on',cta.getBoundingClientRect().bottom<0);if(calm)return;
+const px=A('.pl-px'),im=Q('.pl-im'),fill=Q('.pl-fill>.elementor-widget-container'),up=Q('.pl-up'),bar=Q('.pl-wa'),cta=Q('.pl-cta');let q=0;
+const tick=()=>{q=0;const y=scrollY,H=innerHeight,M=Math.max(1,document.documentElement.scrollHeight-H);if(up){up.style.setProperty('--pg',y/M*100+'%');up.classList.toggle('on',y>H)}if(bar&&cta)bar.classList.toggle('on',cta.getBoundingClientRect().bottom<0);if(calm)return;
 if(!small.matches){if(im&&y<H*1.2)im.style.transform=`translateY(${y*.12}px)`;px.forEach((e,i)=>{const r=e.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<H)e.style.transform=`translateY(${(r.top+r.height/2-H/2)*-(i?.16:.1)}px)`})}
 mq.forEach((e,i)=>{const r=e.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<H){const p=(H-r.top)/(H+r.height);e.style.transform=`translateX(${i?-22+p*22:-p*22}%)`}});
 if(fill){const r=fill.getBoundingClientRect();if(r.bottom>0&&r.top<H)fill.style.backgroundPositionY=r.top/H*100+'%'}};
 addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(tick)},{passive:true});tick();
 /* Effets de souris, ordinateur seulement */
-if(mouse){const ul=Q('.pl-nav .elementor-icon-list-items');if(ul){const b=document.createElement('li');b.className='pl-nb';b.setAttribute('aria-hidden','true');ul.append(b);for(const a of A('a',ul)){const go=()=>{const l=a.closest('li');b.style.width=l.offsetWidth+'px';b.style.transform=`translateX(${l.offsetLeft}px)`;b.style.opacity=1};a.addEventListener('pointerenter',go);a.addEventListener('focus',go)}ul.addEventListener('pointerleave',()=>b.style.opacity=0)}}
 if(mouse&&!calm){const cu=Q('.pl-cu'),mv=[[im,-16],...A('.pl-card .elementor-widget-image').map(e=>[e,16]),[Q('.pl-v .elementor-widget-container'),22]].filter(x=>x[0]);let mx=0,my=0,f=0;
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!f)f=requestAnimationFrame(()=>{f=0;const x=mx/innerWidth-.5,y=my/innerHeight-.5;for(const [m,k] of mv)m.style.translate=`${(x*k).toFixed(1)}px ${(y*k).toFixed(1)}px`;if(cu)cu.style.transform=`translate(${mx}px,${my}px)`})},{passive:true});
 if(cu){for(const [s,t] of [['.pl-sl','Glisser'],['.pl-lire','Lire']])for(const z of A(s)){z.addEventListener('pointerenter',()=>{cu.textContent=t;cu.classList.add('on')});z.addEventListener('pointerleave',()=>cu.classList.remove('on'))}addEventListener('scroll',()=>cu.classList.remove('on'),{passive:true})}

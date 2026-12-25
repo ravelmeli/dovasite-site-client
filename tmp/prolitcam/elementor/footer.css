@@ -1,0 +1,38 @@
+/* PROLITCAM : pied de page de toutes les pages */
+.elementor-8540{color:var(--pl-mute);font:400 17px/1.6 var(--pl-f)}
+/* Base */
+.elementor-8540 .e-con{--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;--row-gap:0px;--column-gap:0px;min-width:0}
+.elementor-8540 .elementor-widget{margin:0;min-width:0}
+.elementor-8540 .elementor-widget-text-editor,.elementor-8540 .elementor-widget-icon-list{color:inherit;font:inherit}
+.elementor-8540 .elementor-widget-text-editor :is(p,ul){margin:0;padding:0;list-style:none}
+.elementor-8540 .elementor-widget-text-editor a{color:inherit;text-decoration:none}
+.elementor-8540 .elementor-heading-title{font-family:var(--pl-f);color:var(--pl-ink);font-weight:600;letter-spacing:-.035em;line-height:1.06;text-wrap:balance;margin:0}
+.elementor-8540 h1.elementor-heading-title{font-size:clamp(40px,7.3vw,112px);line-height:1}
+.elementor-8540 h2.elementor-heading-title{font-size:clamp(32px,4.3vw,60px)}
+.elementor-8540 h3.elementor-heading-title{font-size:23px;line-height:1.2;letter-spacing:-.02em}
+.elementor-8540 .elementor-widget-image img{display:block}
+.elementor-8540 :focus-visible{outline:3px solid #1a56e8;outline-offset:3px}
+.elementor-8540 .pl-w{width:100%;max-width:1280px;margin-inline:auto;--padding-left:20px;--padding-right:20px}
+.elementor-8540 .pl-s{--padding-top:clamp(64px,8.5vw,128px);--padding-bottom:clamp(64px,8.5vw,128px)}
+.elementor-8540 .pl-pale{background-color:var(--pl-pale)}
+.elementor-8540 .pl-tag{width:auto;align-self:flex-start;padding-bottom:18px}
+.elementor-8540 .pl-tag .elementor-heading-title{display:inline-block;border:1px solid var(--pl-ol);border-radius:7px;color:var(--pl-od);font-size:14px;font-weight:500;letter-spacing:0;line-height:1.6;padding:3px 11px}
+.elementor-8540 .pl-btn{width:auto;transition:translate .45s var(--pl-e)}
+.elementor-8540 .pl-btn .elementor-button,.elementor-8540 .pl-form .elementor-button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:13px;background:var(--pl-sun);color:var(--pl-ink);font:600 16px/1.3 var(--pl-f);transition:background .3s,color .3s}
+.elementor-8540 .pl-btn .elementor-button::before{content:"";flex:none;width:7px;height:7px;margin-right:12px;border-radius:9px;background:currentColor;transition:transform .35s var(--pl-e)}
+.elementor-8540 .pl-btn .elementor-button:hover{background:var(--pl-ink);color:var(--pl-sun)}
+.elementor-8540 .pl-btn .elementor-button:hover::before{transform:scale(2)}
+.elementor-8540 .pl-o .elementor-button{background:var(--pl-od);color:#fff}
+.elementor-8540 .pl-hd{flex-flow:row wrap;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:clamp(30px,4vw,54px)}
+.elementor-8540 .pl-hd>.e-con{width:auto;max-width:900px}
+/* Pied de page */
+.elementor-8540 .pl-foot{width:calc(100% - 16px);margin:8px;border-radius:24px;background-color:#22251a;color:#d9dccb;overflow:hidden;--padding-top:64px}
+.elementor-8540 .pl-ft{display:grid;grid-template-columns:1.7fr 1fr 1fr 1.4fr;gap:34px;--padding-bottom:46px}
+.elementor-8540 .pl-ft h3.elementor-heading-title{color:var(--pl-sun);font-size:18px;margin-bottom:12px}
+.elementor-8540 .pl-ft .elementor-widget-text-editor li{padding:5px 0}.elementor-8540 .pl-ft .elementor-widget-text-editor a{transition:color .3s}.elementor-8540 .pl-ft .elementor-widget-text-editor a:hover{color:var(--pl-sun)}
+.elementor-8540 .pl-ft .elementor-widget-image{width:auto;align-self:flex-start;margin-bottom:16px}.elementor-8540 .pl-ft img{background:#fff;border-radius:14px;padding:7px;width:138px}
+.elementor-8540 .pl-end{border-top:1px solid #ffffff2b;--padding-top:16px;--padding-bottom:16px;font-size:14px}
+.elementor-8540 .pl-nm .elementor-heading-title{font-size:21.5vw;font-weight:700;letter-spacing:-.06em;line-height:.8;color:var(--pl-sun);text-align:center;margin-bottom:-.06em}
+@media(max-width:960px){.elementor-8540 .pl-ft{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.elementor-8540 .pl-ft{gap:28px 20px}.elementor-8540 .pl-ft>:first-child,.elementor-8540 .pl-ft>:last-child{grid-column:1/-1}.elementor-8540 .pl-foot{--padding-bottom:64px}}
+@media(prefers-reduced-motion:reduce){.elementor-8540 *{animation:none!important;transition:none!important}}
