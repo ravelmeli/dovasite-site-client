@@ -41,7 +41,7 @@ selector{margin:0;background:#fff;color:var(--pl-mute);font:400 17px/1.6 var(--p
 /* Trois cartes */
 .elementor-8524 .pl-cat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;--padding-top:16px}
 .elementor-8524 .pl-card{position:relative;height:250px;border:1px solid var(--pl-ln);border-radius:var(--pl-r);--padding-top:26px;--padding-right:26px;--padding-bottom:26px;--padding-left:26px;overflow:hidden;color:var(--pl-mute);text-decoration:none;transition:background .45s,border-color .45s}
-.elementor-8524 .pl-card h3.elementor-heading-title{font-size:30px}
+.elementor-8524 .pl-card :is(h2,h3).elementor-heading-title{font-size:30px;line-height:1.2;letter-spacing:-.02em}
 .elementor-8524 .pl-card .elementor-widget.elementor-widget-text-editor{max-width:15ch;font-size:16px;margin-top:8px}
 .elementor-8524 .pl-card>.elementor-widget:not(.elementor-widget-image){position:relative;z-index:1}
 .elementor-8524 .pl-card .elementor-widget-image{position:absolute;right:16px;bottom:-14px;height:88%;width:auto;max-width:58%}

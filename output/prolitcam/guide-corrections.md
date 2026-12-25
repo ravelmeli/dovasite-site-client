@@ -139,3 +139,14 @@ Articles 8678 à 8686, un tous les deux jours à 8 h (heure du Cameroun, 07:00 U
 
 ## Deuxième série de neuf articles programmés
 Articles 8702 à 8710, un tous les deux jours à 8 h (heure du Cameroun), du 14 au 30 janvier 2027. Sources : `tmp/prolitcam/articles/serie3/`. Ne pas utiliser de balise `<table>` dans un article : le style mobile du blog lui ajoute les étiquettes de l'article 7995.
+
+## Vitesse du site (25 décembre 2026)
+
+- Module `wp-content/mu-plugins/prolitcam-vitesse.php` (source : `tmp/prolitcam/vitesse/`). Les visiteurs non connectés en profitent ; l'éditeur Elementor n'est pas concerné.
+- Comparer sans le module : ajouter `?pl_vitesse=non` à une adresse. Tout arrêter : supprimer ce fichier, ou mettre l'option `pl_vitesse_off` à `1`.
+- Cache du navigateur : bloc « Prolitcam Vitesse » à la fin de `.htaccess`. Ancien contenu dans l'option `pl_vitesse_htaccess_avant`.
+- Accueil 8524 : photo en WebP (8712, téléphone 8713), vignette 8714, titres des trois cartes en h2. Ancienne version dans l'option `pl_accueil_avant_vitesse`.
+- Police Rethink Sans servie depuis `wp-content/uploads/prolitcam-vitesse/` ; adresse changée dans le CSS du kit 7.
+- Les copies WebP (`photo.jpg.webp`) sont créées à côté des originaux, qui restent intacts.
+- Si un widget Royal Addons ou un bloc d'avis clients est ajouté à l'accueil, revoir la liste des fichiers retirés dans `pl_vit_accueil`. Les widgets Royal Addons sont détectés seuls, pas les avis clients.
+- Une image remplacée sous le même nom peut rester un an dans le navigateur des visiteurs : donner un nouveau nom au fichier.

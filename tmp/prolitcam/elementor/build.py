@@ -40,7 +40,7 @@ P.append(C('pl-hero',C('pl-im',bg='hero',name='Photo de la bannière'),C('pl-w',
  H(f'<span class="pl-ln"><span>Votre élevage</span></span> <span class="pl-ln"><span>grandit <img class="pl-pill" src="{M["oeufs"][1]}" alt=""> ici</span></span>','h1',typography_typography='custom',typography_font_family='Rethink Sans'),
  C('pl-hs',T('Aliments, poussins, matériel et conseils pour vos volailles, porcs et lapins.','pl-lead'),Bt('Commander sur WhatsApp',wa('Bonjour Prolitcam, je souhaite passer une commande.'),'pl-btn pl-cta')),
  C('pl-hf',T('Carrefour Printemps, Marché B, Bafoussam'),T('contact@prolitcam.com'),T('Lundi au samedi, 8 h à 18 h'))),tag='section',id='accueil',name='Bannière'))
-card=lambda t,d,k,u,c:C('pl-card pl-rv '+c,H(t,'h3'),T(d),I(k),tag='a',link=lk(u),name='Carte '+t)
+card=lambda t,d,k,u,c:C('pl-card pl-rv '+c,H(t,'h2'),T(d),I(k),tag='a',link=lk(u),name='Carte '+t)
 P.append(C('pl-w pl-cat',card('Aliments','Matières premières et additifs','csac','#produits',''),card('Poussins','1, 21 et 45 jours','cpoule','#poussins','pl-d1'),card('Matériel','Abreuvoirs, mangeoires, caisses','cabreuvoir','#produits','pl-d2'),name='Trois cartes'))
 P.append(C('pl-s',C('pl-w pl-ab',C('pl-l',tag('Prolitcam SARL'),H('Des solutions concrètes pour les éleveurs',cls='pl-rv'),C('pl-ph pl-cl',C('pl-px',bg='mat',name='Photo 1'))),
  C('pl-rr',C('pl-ph pl-cl',C('pl-px',bg='ferme',name='Photo 2')),T('Nous réunissons au même endroit de quoi nourrir vos animaux, équiper votre élevage et préparer votre projet. Notre mission : vous aider à réussir durablement.','pl-rv'),Bt('Parler de mon projet',lk('#contact'),'pl-btn pl-rv'))),tag='section',name='Présentation'))

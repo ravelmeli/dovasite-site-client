@@ -1,5 +1,5 @@
 /* PROLITCAM : couleurs et police du site, à changer ici une seule fois */
-@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(https://fonts.gstatic.com/s/rethinksans/v7/AMOWz4SDuXOMCPfdoglY9JQEVFi3.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Rethink Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(https://prolitcam.com/wp-content/uploads/prolitcam-vitesse/rethink-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root{--pl-ol:#8b9271;--pl-od:#646b4b;--pl-ox:#474d31;--pl-sun:#fff3a3;--pl-pale:#f4f3ee;--pl-ink:#181a12;--pl-mute:#55584a;--pl-ln:#d3d5c6;--pl-r:18px;--pl-e:cubic-bezier(.2,.75,.2,1);--pl-f:"Rethink Sans",Arial,sans-serif;}
 html{scroll-padding-top:110px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
