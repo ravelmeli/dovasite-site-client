@@ -200,7 +200,7 @@ selector .pl-ft .elementor-widget-image{width:auto;align-self:flex-start;margin-
 selector .pl-end{border-top:1px solid #ffffff2b;--padding-top:16px;--padding-bottom:16px;font-size:14px}
 selector .pl-nm .elementor-heading-title{font-size:21.5vw;font-weight:700;letter-spacing:-.06em;line-height:.8;color:var(--sun);text-align:center;margin-bottom:-.06em}
 /* Boutons fixes et curseur */
-selector .pl-up{position:fixed;z-index:180;right:22px;bottom:22px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:21px/1 Arial;color:var(--ink);text-decoration:none;background:radial-gradient(closest-side,#fff 86%,transparent 88%),conic-gradient(var(--od) var(--pg,0%),var(--ln) 0);box-shadow:0 6px 20px #0002;opacity:0;visibility:hidden;transform:translateY(20px);transition:.4s var(--e)}
+selector .pl-up{position:fixed;z-index:180;right:22px;bottom:88px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:21px/1 Arial;color:var(--ink);text-decoration:none;background:radial-gradient(closest-side,#fff 86%,transparent 88%),conic-gradient(var(--od) var(--pg,0%),var(--ln) 0);box-shadow:0 6px 20px #0002;opacity:0;visibility:hidden;transform:translateY(20px);transition:.4s var(--e)}
 selector .pl-up.on{opacity:1;visibility:visible;transform:none}selector .pl-up span{display:block}selector .pl-up:hover span{animation:plsa .55s var(--e)}
 @keyframes plsa{40%{transform:translateY(-26px);opacity:0}41%{transform:translateY(26px);opacity:0}}
 selector .pl-cu{position:fixed;z-index:190;left:-48px;top:-48px;width:96px;height:96px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font:600 15px/1 var(--f);pointer-events:none;scale:0;transition:scale .35s var(--e)}selector .pl-cu.on{scale:1}
@@ -235,6 +235,7 @@ selector .pl-tr .elementor-heading-title{height:50px;font-size:16px;padding:0 18
 selector .pl-v{height:370px}selector .pl-a3{gap:8px}selector .pl-a3 button{padding:15px 10px;font-size:14px}selector .pl-sl img{height:300px}
 selector .pl-ft{gap:28px 20px}selector .pl-ft>:first-child,selector .pl-ft>:last-child{grid-column:1/-1}selector .pl-foot{--padding-bottom:64px}
 selector .pl-up{right:14px;bottom:76px;width:48px;height:48px}
+selector #ht-ctc-chat{display:none!important}
 selector .pl-wa{display:block;position:fixed;z-index:185;left:0;right:0;bottom:0;width:100%;transform:translateY(80px);transition:transform .4s var(--e)}selector .pl-wa.on{transform:none}selector .pl-wa .elementor-button{width:100%;border-radius:0;min-height:60px;box-shadow:0 -4px 18px #0003}}
 @media(hover:hover) and (min-width:961px){selector .pl-prod ul.products li.product .button{opacity:0;translate:0 24px}selector .pl-prod ul.products li.product:is(:hover,:focus-within) .button{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){selector *,selector *::before,selector *::after{animation:none!important;transition:none!important}.pljs selector :is(.pl-rv,.pl-cl){opacity:1;transform:none;clip-path:none}selector .pl-pan{position:static}selector .pl-bp,selector .pl-cu{display:none}selector .pl-bd{overflow-x:auto}}
