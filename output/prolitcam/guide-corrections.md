@@ -136,3 +136,6 @@ Masquer le panier de l'en-tête tant que la commande passe par WhatsApp.
 
 ## Série de neuf articles programmés
 Articles 8678 à 8686, un tous les deux jours à 8 h (heure du Cameroun, 07:00 UTC), du 27 décembre 2026 au 12 janvier 2027. Sources : `tmp/prolitcam/articles/serie2/`. Pour en arrêter un : Articles > Planifié > passer en brouillon. Chaque article ne renvoie qu'à des articles déjà publiés à sa date : garder l'ordre si les dates changent.
+
+## Deuxième série de neuf articles programmés
+Articles 8702 à 8710, un tous les deux jours à 8 h (heure du Cameroun), du 14 au 30 janvier 2027. Sources : `tmp/prolitcam/articles/serie3/`. Ne pas utiliser de balise `<table>` dans un article : le style mobile du blog lui ajoute les étiquettes de l'article 7995.
