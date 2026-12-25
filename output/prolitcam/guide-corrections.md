@@ -133,3 +133,6 @@ Masquer le panier de l'en-tête tant que la commande passe par WhatsApp.
 - Réglages et textes : `tmp/prolitcam/seo/rankmath.py`. Anciens réglages copiés dans l'option WordPress `pl_rankmath_sauvegarde`.
 - Pages non indexées : Panier, Passer à la caisse, Compte, Avis Client. Modèles et menus retirés du plan du site.
 - Redirection 301 : `/home-grocery-store-v1/` vers l'accueil.
+
+## Série de neuf articles programmés
+Articles 8678 à 8686, un tous les deux jours à 8 h (heure du Cameroun, 07:00 UTC), du 27 décembre 2026 au 12 janvier 2027. Sources : `tmp/prolitcam/articles/serie2/`. Pour en arrêter un : Articles > Planifié > passer en brouillon. Chaque article ne renvoie qu'à des articles déjà publiés à sa date : garder l'ordre si les dates changent.
