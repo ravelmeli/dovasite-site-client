@@ -27,3 +27,8 @@ Les scripts utilisés sont dans `tmp/dovasite/`.
 - **Déjà en ligne :** phrases de travail retirées (Accueil, À propos), bouton « Découvrir les services » vers la page Services, nouveaux choix dans le formulaire de contact.
 - **Retour en arrière :** `dv_avant_menu` (pages 7, 13, 1612 et 1845 avant l'installation), `dv_avant_menu_prix` (menu, page Services et module avant l'ajout des prix), `dv_avant_activation` (page Services, pied de page et module avant l'activation).
 - **Contrôle du 25 décembre :** 7 pages, 16 liens sur ordinateur et téléphone, aucun débordement.
+
+## Page « Création de site internet au Cameroun » (brouillon)
+- **Page n° 2684**, en brouillon : invisible pour les visiteurs. Adresse prévue : `/creation-de-site-internet-cameroun/`. Aperçu (connecté au site) : `https://dovasite.com/?page_id=2684&preview=true`.
+- **Image ajoutée :** n° 2683 (Prolitcam sur téléphone). Les styles sont dans le CSS personnalisé de la page.
+- **Avant de publier :** savoir si les sites d'avocat, de restaurant et de boutique sont de vrais projets ; décider du nombre de corrections ; relier la page au menu et à la page Services.
