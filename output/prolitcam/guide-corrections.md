@@ -11,6 +11,8 @@ Numéro à utiliser partout : **+237 691 46 48 74**.
 >
 > Retour en arrière : remettre la page d'accueil n° 41 (Réglages > Lecture), puis réactiver « Grocery Store V1 Header » (441) et « Grocery Store V1 Footer » (452) dans Royal Addons > Theme Builder, condition « tout le site ». Ces éléments ont été conservés.
 
+> **Pages Contact (816) et À propos (815) refaites le 25/12/2026**, lien Boutique ajouté au menu. Anciennes versions gardées en brouillon : pages 8550 et 8549.
+
 ## 0. Avant de commencer
 1. Faire une sauvegarde complète (fichiers + base de données).
 2. Travailler sur une copie de test (staging) si l'hébergeur le permet.
