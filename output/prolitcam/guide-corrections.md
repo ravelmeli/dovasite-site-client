@@ -3,6 +3,10 @@
 Relevé fait le 25/12/2026 sur les pages publiques. Rien n'a été modifié sur le site.
 Numéro à utiliser partout : **+237 691 46 48 74**.
 
+> **Direction choisie le 25/12/2026 : version 3** (`maquette-accueil-v3.html`), création originale vert olive et jaune pâle. Elle remplace la version 2 et son storyboard. La section 4 ci-dessous décrit encore la version 2 et sera refaite après validation. Aucune modification du site sans feu vert explicite.
+>
+> Couleurs : olive #8B9271, olive foncé #646B4B, olive profond #474D31, jaune pâle #FFF3A3, fond #F4F3EE, texte #181A12. Police : Rethink Sans (Google Fonts).
+
 ## 0. Avant de commencer
 1. Faire une sauvegarde complète (fichiers + base de données).
 2. Travailler sur une copie de test (staging) si l'hébergeur le permet.
