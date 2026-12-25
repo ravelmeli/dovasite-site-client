@@ -10,7 +10,9 @@ function dv_menu_actif() {
     return true;
 }
 add_action('wp_head', function () {
-    if (!get_option('dv_menu_modele')) { return; } ?>
+    if (!get_option('dv_menu_modele')) { return; }
+    // Mode caché : rien ne change pour les visiteurs, la partie « Tous nos services » reste masquée.
+    if (!dv_menu_actif() && !isset($_GET['elementor-preview'])) { echo '<style>.dvs{display:none!important}</style>'; return; } ?>
 <style id="dv-menu-css">
 #dvm-w{position:fixed;z-index:9998;left:50%;top:132px;width:min(1240px,calc(100vw - 40px));transform:translate(-50%,10px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 #dvm-w.ouvert{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -36,6 +38,8 @@ add_action('wp_head', function () {
 @keyframes dvmIn{from{opacity:0;transform:translateY(8px)}}
 .dvm .dvm-col.e-con{display:block}
 .dvm .elementor-widget.dvm-t{margin-bottom:12px}.dvm .dvm-t .elementor-heading-title{font:700 13px/1.1 Syne,sans-serif;color:var(--v);margin:0}
+.dvm .elementor-widget.dvm-t2{margin-top:16px}.dvm .dvm-col .dvm-tags:last-child{margin-bottom:0}
+[id^=projet-],#realisations{scroll-margin-top:150px}
 .dvm .dvm-l .elementor-icon-list-icon,.dvm .dvm-tags .elementor-icon-list-icon{display:none}
 .dvm .dvm-l .elementor-icon-list-item>a{min-height:50px;padding:10px 18px;font:400 15px/1.4 Poppins,sans-serif}
 .dvm .elementor-icon-list-item>a:hover{background:#324034}.dvm .dvm-cats .on>a:hover{background:var(--v)}
@@ -100,10 +104,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&w.classList
 var y0=0;window.addEventListener('scroll',function(){if(!w.classList.contains('ouvert')){y0=scrollY;return}if(Math.abs(scrollY-y0)>120)ferme()},{passive:true});
 [].forEach.call(document.querySelectorAll('.wpr-mobile-nav-menu .menu-item-1616'),function(l){if(l.querySelector('.dvm-mb'))return;l.classList.add('dv-li');var b=document.createElement('button'),m=document.createElement('div');b.type='button';b.className='dv-plus';b.textContent='+';b.setAttribute('aria-label','Afficher les services');b.setAttribute('aria-expanded','false');m.className='dvm-mb';m.hidden=true;
 var dl=w.querySelectorAll('.dvm-dl a');if(dl.length){var dt=document.createElement('p'),dd=document.createElement('nav');dt.textContent=w.querySelector('.dvm-dt').textContent.trim();dd.className='dvm-md';[].forEach.call(dl,function(a){var k=document.createElement('a');k.href=a.href;k.textContent=a.textContent.trim();dd.appendChild(k)});m.appendChild(dt);m.appendChild(dd)}
-cats.forEach(function(c,i){var q=document.createElement('button'),d=document.createElement('div');q.type='button';q.textContent=c.textContent.trim();q.setAttribute('aria-expanded','false');d.hidden=true;[].forEach.call(pans[i]?pans[i].querySelectorAll('.dvm-col:first-child .dvm-l a'):[],function(a){var k=document.createElement('a');k.href=a.href;k.innerHTML=a.querySelector('.elementor-icon-list-text').innerHTML;d.appendChild(k)});q.onclick=function(e){e.stopPropagation();var o=d.hidden;[].forEach.call(m.children,function(x){if(x.tagName==='DIV')x.hidden=true;else x.setAttribute('aria-expanded','false')});d.hidden=!o;q.setAttribute('aria-expanded',o)};m.appendChild(q);m.appendChild(d)});
+cats.forEach(function(c,i){var q=document.createElement('button'),d=document.createElement('div');q.type='button';q.textContent=c.textContent.trim();q.setAttribute('aria-expanded','false');d.hidden=true;[].forEach.call(pans[i]?pans[i].querySelectorAll('.dvm-col:first-child a'):[],function(a){var k=document.createElement('a');k.href=a.href;k.innerHTML=a.querySelector('.elementor-icon-list-text').innerHTML;d.appendChild(k)});q.onclick=function(e){e.stopPropagation();var o=d.hidden;[].forEach.call(m.children,function(x){if(x.tagName==='DIV')x.hidden=true;else x.setAttribute('aria-expanded','false')});d.hidden=!o;q.setAttribute('aria-expanded',o)};m.appendChild(q);m.appendChild(d)});
 b.onclick=function(e){e.preventDefault();e.stopPropagation();m.hidden=!m.hidden;b.textContent=m.hidden?'+':'−';b.setAttribute('aria-expanded',!m.hidden)};l.appendChild(b);l.appendChild(m)});
 var O={'site-vitrine':1,'boutique-en-ligne':2,'site-portfolio':3,'application-web':4,'site-institutionnel':5};function onglet(){var n=O[location.hash.slice(1)];if(!n)return;var x=document.querySelector('.elementor-element-ba4b01a .wpr-tab[data-tab="'+n+'"]');if(!x)return;setTimeout(function(){x.click();scrollTo({top:x.getBoundingClientRect().top+scrollY-190,behavior:'smooth'})},350)}
 window.addEventListener('hashchange',onglet);if(document.readyState==='complete')onglet();else window.addEventListener('load',onglet);
+if(/[?&]dvmenu=1/.test(location.search))[].forEach.call(document.querySelectorAll('a[href]'),function(a){if(a.hostname===location.hostname&&!/wp-|\.\w{3,4}$/.test(a.pathname)&&!/dvmenu/.test(a.search)){var u=new URL(a.href);u.searchParams.set('dvmenu','1');a.href=u.href}});
 })();
 </script>
 <?php }, 5);
