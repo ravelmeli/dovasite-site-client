@@ -18,21 +18,23 @@ def liste(items,cl):
         r.append(d)
     return wid('icon-list',{'icon_list':r},cl)
 def cta():return con('dvm-cta',[titre('Un projet ?','div','dvm-ct'),wid('text-editor',{'editor':"<p>Décrivez-nous votre activité. Nous vous conseillons l'offre qui vous convient.</p>"}),wid('button',{'text':'Discuter sur WhatsApp','link':L(WA)})])
+def avis(t,n,m):return con('dvm-avis',[wid('text-editor',{'editor':f'<p>« {t} »</p>'}),titre(f'{n} <span>{m}</span>','div','dvm-an')])
+POP=' <em>Populaire</em>'
 P=lambda t,p:f'{t} <b>{p}</b>'
 IM=[(2286,'2026/09/Screenshot-2026-09-24-140346.png',"Site d'un cabinet d'avocat",B+'/#realisations'),(2680,'2026/12/projet-prolitcam-elevage-bafoussam.webp','Site de Prolitcam','https://prolitcam.com/'),(2294,'2026/09/Screenshot-2026-09-24-141734.png','Site de restaurant',B+'/#realisations'),(2298,'2026/09/Screenshot-2026-09-24-142207.png','Site immobilier',B+'/#realisations'),(2302,'2026/09/Screenshot-2026-09-24-142528.png','Boutique en ligne',B+'/#realisations')]
 rail=con('dvm-rail',[wid('image',{'image':{'id':i,'url':f'{B}/wp-content/uploads/{u}','alt':a,'source':'library','size':''},'image_size':'medium_large','link_to':'custom','link':L(l)}) for i,u,a,l in IM])
 CATS=[('Création de site',S+'#site-vitrine','fas fa-desktop'),('Refonte et maintenance',S+'#refonte','fas fa-sync-alt'),('SEO et Google',S+'#seo','fas fa-search'),('Réseaux sociaux et publicité',S+'#reseaux','fas fa-bullhorn'),('Logo, design et vidéo',S+'#design','fas fa-palette'),('Tarifs',T,'fas fa-tag')]
 def pan(a,b):return con('dvm-pan',[con('dvm-col',a),con('dvm-col',b)])
 PANS=[
- pan([titre('Votre site'),liste([(P("Site d'une page",'dès 59 000 FCFA'),T),(P('Site vitrine','dès 119 000 FCFA'),S+'#site-vitrine'),(P('Boutique en ligne','dès 349 000 FCFA'),S+'#boutique-en-ligne'),('Site portfolio',S+'#site-portfolio'),('Application web / SaaS',S+'#application-web'),('Site institutionnel',S+'#site-institutionnel')],'dvm-l')],
+ pan([titre('Votre site'),liste([(P("Site d'une page",'dès 59 000 FCFA'),T),(P('Site vitrine'+POP,'dès 119 000 FCFA'),S+'#site-vitrine'),(P('Boutique en ligne','dès 349 000 FCFA'),S+'#boutique-en-ligne'),('Site portfolio',S+'#site-portfolio'),('Application web / SaaS',S+'#application-web'),('Site institutionnel',S+'#site-institutionnel')],'dvm-l')],
      [titre('Nos réalisations'),liste([('Avocat',B+'/#realisations'),('Restaurant',B+'/#realisations'),('Immobilier',B+'/#realisations'),('Commerce',B+'/#realisations'),('Élevage','https://prolitcam.com/')],'dvm-tags'),con('dvm-def',[rail])]),
- pan([titre('Services'),liste([('Refonte de site',S+'#refonte'),('Maintenance',S+'#maintenance'),('Sécurité',S+'#securite'),('Domaine, hébergement et e-mails',S+'#hebergement')],'dvm-l')],[titre('Parlons-en'),cta()]),
+ pan([titre('Services'),liste([('Refonte de site',S+'#refonte'),('Maintenance',S+'#maintenance'),('Sécurité',S+'#securite'),('Domaine, hébergement et e-mails',S+'#hebergement')],'dvm-l')],[titre('Un client en parle'),avis('Dovasite a vraiment amélioré notre présence en ligne grâce à un site professionnel, moderne et parfaitement adapté à notre activité.','Eric Masofe','Avocat')]),
  pan([titre('Services'),liste([('Référencement SEO',S+'#seo'),('Fiche Google Business',S+'#google-business'),("Rédaction d'articles",S+'#redaction')],'dvm-l')],
      [titre('Conseils'),liste([('Comment apparaître sur Google avec une entreprise locale ?',B+'/comment-apparaitre-sur-google-lorsque-lon-possede-une-entreprise-locale/'),('Comment un blog améliore votre référencement',B+'/blog-ameliorer-referencement-entreprise/'),('Tous les articles',B+'/blog/')],'dvm-l')]),
  pan([titre('Services'),liste([('Gestion des réseaux sociaux',S+'#reseaux'),('Publicité Facebook et Instagram',S+'#publicite-facebook-instagram'),('Publicité payante',S+'#publicite-payante'),('Marketing par e-mail',S+'#marketing-email'),('Automatisations et chat',S+'#automatisations')],'dvm-l')],[titre('Parlons-en'),cta()]),
- pan([titre('Services'),liste([('Création de logo',S+'#design'),('Identité visuelle',S+'#identite-visuelle'),('Vidéos animées',S+'#videos-animees')],'dvm-l')],[titre('Parlons-en'),cta()]),
- pan([titre('Nos offres'),liste([(P('Starter','dès 59 000 FCFA'),T),(P('Vitrine','dès 119 000 FCFA'),T),(P('Business','dès 219 000 FCFA'),T),(P('E-commerce','dès 349 000 FCFA'),T)],'dvm-l')],[titre("Besoin d'aide ?"),cta()])]
-menu=[con('dvm',[con('dvm-in',[liste(CATS,'dvm-cats'),con('dvm-pans',PANS)])])];menu[0]['isInner']=False
+ pan([titre('Services'),liste([('Création de logo',S+'#design'),('Identité visuelle',S+'#identite-visuelle'),('Vidéos animées',S+'#videos-animees')],'dvm-l')],[titre('Un client en parle'),avis('Dovasite a su donner vie à mon projet en comprenant parfaitement l’univers et les besoins de mon entreprise.','Aurelie Bason','Écrivaine')]),
+ pan([titre('Nos offres'),liste([(P('Starter','dès 59 000 FCFA'),T),(P('Vitrine'+POP,'dès 119 000 FCFA'),T),(P('Business','dès 219 000 FCFA'),T),(P('E-commerce','dès 349 000 FCFA'),T)],'dvm-l')],[titre("Besoin d'aide ?"),cta()])]
+menu=[con('dvm',[con('dvm-in',[liste(CATS,'dvm-cats'),con('dvm-pans',PANS)]),con('dvm-dep',[titre('Par où commencer ?','div','dvm-dt'),liste([("Je n'ai pas de site",S+'#site-vitrine'),('Mon site est vieux',S+'#refonte'),('Je veux plus de clients',S+'#reseaux')],'dvm-dl')])])];menu[0]['isInner']=False
 # Section de la page Services
 def police(f,s,m=None,c='#FFFFFF',w='600',p='typography',k='title_color'):
     d={f'{p}_typography':'custom',f'{p}_font_family':f,f'{p}_font_size':{'unit':'px','size':s,'sizes':[]},f'{p}_font_weight':w,k:c}
