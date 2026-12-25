@@ -81,7 +81,7 @@ FOOT=[C('pl-foot',C('pl-w',C('pl-ft',C('',I('logo'),T('Ensemble pour un élevage
  C('',H('Nous joindre','h3'),T(ul('<a href="'+wa("Bonjour Prolitcam, j'ai une question.")['url']+'" target="_blank" rel="noopener">WhatsApp : 691 46 48 74</a>','<a href="mailto:contact@prolitcam.com">contact@prolitcam.com</a>','Marché B, Bafoussam')))),
  C('pl-end',T('© 2026 Prolitcam SARL. Site créé par RAVKEN LLC.'))),H('Prolitcam','div','pl-nm'),tag='footer',name='Pied de page')]
 P.append(C('',Bt('Commander sur WhatsApp',wa('Bonjour Prolitcam, je souhaite passer une commande.'),'pl-btn pl-wa'),HT('<a class="pl-up" href="#accueil" aria-label="Retour en haut"><span>↑</span></a><div class="pl-cu" aria-hidden="true"></div>\n<script>\n/* PROLITCAM : animations et messages WhatsApp. Ne pas supprimer ce bloc. */\n'+js+'</script>'),name='Animations (ne pas supprimer)'))
-IDS={'apropos':815,'contact':816}
+IDS={'apropos':815,'contact':816,'panier':996}
 import re
 def trim(css,els,pid):
     """Garde seulement les styles des classes utilisées dans la page."""
@@ -116,7 +116,15 @@ AP=[hero('mission','À propos','Aux côtés des éleveurs','Prolitcam SARL fourn
  C('pl-s pl-pale',C('pl-w',hd('Notre métier','Ce que nous faisons pour vous'),C('pl-sv',row('Aliments','Matières premières, additifs et service de mélange.','palmiste'),row('Poussins','Chair et pondeuses, à 1, 21 ou 45 jours.','oeufs'),row('Matériel','Abreuvoirs, mangeoires, caisses de transport et grillage.','mangeoire'),row('Accompagnement','Étude, installation, conseils et suivi de votre projet.','lapin'))),tag='section',name='Notre métier'),
  C('pl-s pl-ct',C('pl-w',C('',tag('Notre mission'),H('Aider chaque éleveur à réussir durablement',cls='pl-rv'),T(ul('Des produits fiables','Des conseils pratiques','Un service de proximité'),'pl-li')),C('pl-pic pl-cl',bg='abreuvoir',name='Photo mission')),tag='section',name='Notre mission'),
  C('pl-s',C('pl-w pl-end2',tag('Votre projet'),H('Parlons de votre élevage',cls='pl-rv'),C('pl-two',Bt('Écrire sur WhatsApp',wa("Bonjour Prolitcam, je souhaite parler de mon projet d'élevage."),'pl-btn'),Bt('Page contact',lk('https://prolitcam.com/contact/'),'pl-btn pl-o'))),tag='section',name='Appel final'),ending]
+cw=json.load(open(D+'/panier-module.json'))  # réglages d'origine du module panier Royal Addons
+cw.update(update_cart_button_text='Mettre à jour le panier',totals_title='Total du panier',checkout_button_text='Valider la commande',update_shipping_button_text='Mettre à jour',apply_coupon_button_text='Appliquer le code promo')
+et=lambda n,t,d:C('pl-et pl-rv',H(n,'span','pl-nb'),H(t,'h3'),T(d),name='Étape '+n)
+PA=[C('pl-s pl-pnr',C('pl-w',tag('Panier'),H('Votre panier','h1'),T('Retrouvez ici les produits ajoutés à votre panier. Pour le moment, les commandes se font directement sur WhatsApp.'),W('wpr-page-cart','pl-cart',**cw)),tag='section',name='Panier'),
+ C('pl-s pl-pale',C('pl-w',hd('Commander','Commander en trois étapes'),C('pl-etp',et('1','Choisissez',"Parcourez la boutique et repérez les produits dont vous avez besoin."),et('2','Écrivez-nous',"Envoyez le nom des produits et les quantités au 691 46 48 74."),et('3','Recevez',"Nous confirmons le prix et la disponibilité, puis le retrait ou la livraison.")),
+  Bt('Commander sur WhatsApp',wa('Bonjour Prolitcam, je souhaite commander : '),'pl-btn pl-pwa')),tag='section',name='Commander'),
+ C('pl-s',C('pl-w',hd('Nos produits','À découvrir dans la boutique',Bt('Voir la boutique',lk(HOME+'shop-grocery-store-v1/'),'pl-btn pl-rv')),
+  W('woocommerce-products','pl-prod',columns=4,columns_tablet=2,columns_mobile=2,rows=1,query_post_type='by_id',query_posts_ids=['8407','8416','251','252'],query_orderby='menu_order')),tag='section',name='Produits'),ending]
 def cnt(e):return 1+sum(map(cnt,e['elements']))
-for nm,X in (('page',P),('header',TOP),('footer',FOOT),('apropos',AP),('contact',CO)):
+for nm,X in (('page',P),('header',TOP),('footer',FOOT),('apropos',AP),('contact',CO),('panier',PA)):
     for p in X:p['isInner']=False
     f=f'{sys.argv[2]}/{nm}.json';json.dump({'elements':X,'settings':{'template':'elementor_canvas','custom_css':trim(rd('page.css')+rd('pages.css').replace('selector','.elementor-8524'),X,IDS[nm]) if nm in IDS else rd(nm+'.css')}},open(f,'w'),ensure_ascii=False);print(nm,sum(map(cnt,X)),'éléments',os.path.getsize(f)//1024,'KB')
