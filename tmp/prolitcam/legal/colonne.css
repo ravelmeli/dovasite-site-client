@@ -1,0 +1,4 @@
+/* Colonne Informations légales */
+.elementor-8540 .pl-ft{grid-template-columns:1.6fr 1fr .85fr 1.15fr 1.35fr;gap:30px}
+@media(max-width:1100px){.elementor-8540 .pl-ft{grid-template-columns:1fr 1fr}.elementor-8540 .pl-ft>:first-child{grid-column:1/-1}}
+@media(max-width:640px){.elementor-8540 .pl-ft>.pl-lg{grid-column:1/-1}.elementor-8540 .pl-lg ul{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}}
