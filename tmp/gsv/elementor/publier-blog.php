@@ -1,0 +1,23 @@
+// Publie blog, fret, regroupement, modèles et articles ; ajoute les liens partout. Copie des pages déjà en ligne dans gsv_avant_blog. $in['essai'] = contrôle seul.
+$ids = get_option('gsv_pages'); $o = get_option('gsv_blog'); $np = ['fret-aerien-usa-cameroun', 'regroupement-colis-usa', 'blog']; $nm = ['article' => 'include/singular/post', 'categorie' => 'include/archive/category'];
+foreach ($np as $s) if (get_post_status($ids[$s]['id']) !== 'draft' || md5(get_post_meta($ids[$s]['id'], '_elementor_data', true)) !== $ids[$s]['md5']) return ['refus' => $s];
+foreach ($nm as $k => $c) if (get_post_status($o[$k]['id']) !== 'draft' || md5(get_post_meta($o[$k]['id'], '_elementor_data', true)) !== $o[$k]['md5']) return ['refus' => $k];
+foreach ($o['articles'] as $k => $x) if (get_post_status($x['id']) !== 'draft' || md5(get_post_field('post_content', $x['id'], 'raw')) !== $x['md5']) return ['refus' => $k];
+$neufs = array_merge(array_map(fn($s) => $ids[$s]['id'], $np), [$o['article']['id'], $o['categorie']['id']]); $tous = array_unique(array_merge([16, 3], array_column($ids, 'id'), $neufs)); $avant = []; $prets = [];
+$lien = fn($t, $u) => ['_id' => substr(md5($t), 0, 7), 'text' => $t, 'selected_icon' => ['value' => '', 'library' => ''], 'link' => ['url' => home_url($u), 'is_external' => '', 'nofollow' => '', 'custom_attributes' => '']];
+foreach ($tous as $id) { $brut = get_post_meta($id, '_elementor_data', true); $d = json_decode($brut, true); if (!$d) return ['refus' => 'lecture ' . $id]; if (!in_array($id, $neufs)) $avant[$id] = $brut; $n = ['menu' => 0, 'pied' => 0, 'serv' => 0];
+  $w = function (&$e) use (&$w, &$n, $lien) { foreach ($e as &$x) { $c = $x['settings']['_css_classes'] ?? '';
+      if (($x['widgetType'] ?? '') === 'icon-list' && preg_match('/gv-(nav|pn)( |$)/', $c, $m)) { $l = &$x['settings']['icon_list']; if (!in_array('Blog', array_column($l, 'text'))) { $k = array_pop($l); if ($k['text'] === 'Contact') { if ($m[1] === 'pn') array_push($l, $lien('Fret aérien', '/fret-aerien-usa-cameroun/'), $lien('Regroupement de colis', '/regroupement-colis-usa/')); array_push($l, $lien('Blog', '/blog/'), $k); $n[$m[1] === 'nav' ? 'menu' : 'pied']++; } else $l[] = $k; } unset($l); }
+      if (strpos($x['settings']['css_classes'] ?? '', 'gv-serv') !== false) { $r = strpos(json_encode($x, JSON_UNESCAPED_UNICODE), 'Stockage & Consolidation Gratuite') !== false; $q = function (&$f) use (&$q, &$n, $r) { foreach ($f as &$y) { if (($y['widgetType'] ?? '') === 'button' && ($y['settings']['text'] ?? '') === "Voir l'adresse") { $y['settings']['text'] = $r ? 'Voir le regroupement' : 'Voir le fret aérien'; $y['settings']['link']['url'] = home_url($r ? '/regroupement-colis-usa/' : '/fret-aerien-usa-cameroun/'); $n['serv']++; } if (!empty($y['elements'])) $q($y['elements']); } }; $q($x['elements']); }
+      if (!empty($x['elements'])) $w($x['elements']); } }; $w($d);
+  if ($n['menu'] !== 1 || $n['pied'] !== 1 || $n['serv'] !== ($id === 16 ? 3 : 0)) return ['refus' => [$id, $n]]; $prets[$id] = $d; }
+if (!empty($in['essai'])) return ['prêt' => array_keys($prets)];
+if (!get_option('gsv_avant_blog')) update_option('gsv_avant_blog', ['donnees' => $avant, 'date_format' => get_option('date_format')], false);
+$r = []; foreach ($prets as $id => $d) { update_post_meta($id, '_elementor_data', wp_slash(wp_json_encode($d))); $r[$id] = json_decode(get_post_meta($id, '_elementor_data', true), true) === $d; }
+update_option('date_format', 'j F Y'); $t = time(); $i = 0;
+foreach ($o['articles'] as $k => $x) { $g = gmdate('Y-m-d H:i:s', $t - 600 * ++$i); $z = wp_update_post(['ID' => $x['id'], 'post_status' => 'publish', 'edit_date' => true, 'post_date' => get_date_from_gmt($g), 'post_date_gmt' => $g], true); if (is_wp_error($z)) return $z->get_error_message(); $r[$k] = [get_post_status($x['id']), get_permalink($x['id'])]; }
+$cm = \ElementorPro\Modules\ThemeBuilder\Module::instance()->get_conditions_manager();
+foreach ($nm as $k => $c) { wp_update_post(['ID' => $o[$k]['id'], 'post_status' => 'publish']); $r[$k] = [get_post_status($o[$k]['id']), $cm->save_conditions($o[$k]['id'], [explode('/', $c)]) !== false]; }
+foreach ($np as $s) { wp_update_post(['ID' => $ids[$s]['id'], 'post_status' => 'publish']); $r[$s] = [get_post_status($ids[$s]['id']), get_permalink($ids[$s]['id'])]; }
+foreach (array_keys($prets) as $id) { delete_post_meta($id, '_elementor_element_cache'); clean_post_cache($id); } \Elementor\Plugin::$instance->files_manager->clear_cache(); do_action('litespeed_purge_all');
+$r['regles'] = get_option('elementor_pro_theme_builder_conditions'); return $r;
