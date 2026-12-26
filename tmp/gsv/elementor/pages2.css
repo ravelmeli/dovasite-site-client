@@ -19,3 +19,4 @@
 .gv.gv .gv-acw.e-con .gv-corps.elementor-widget{max-width:720px}.gv.gv .gv-regles a,.gv.gv .gv-hist .elementor-widget-text-editor a,.gv.gv .gv-corps a{color:var(--c);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:1001px){.gv.gv .gv-liste .elementor-post:first-child .elementor-post__thumbnail.elementor-post__thumbnail{aspect-ratio:auto;height:100%;min-height:360px}}
 @media(min-width:1001px){.gv.gv .gv-liste .elementor-post:first-child .elementor-post__thumbnail__link{display:flex}.gv.gv .gv-liste .elementor-post:first-child .elementor-post__thumbnail.elementor-post__thumbnail{flex:1;height:auto}}
+.gv.gv .elementor-posts .elementor-post .elementor-post__thumbnail__link.elementor-post__thumbnail__link{margin:0!important}
