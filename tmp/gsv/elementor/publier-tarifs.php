@@ -1,0 +1,15 @@
+// Publie Tarifs et Achats assistés et relie menu, pied de page et service 02 de l'accueil. Copie des pages déjà en ligne dans gsv_avant_tarifs.
+$ids = get_option('gsv_pages'); $o = get_option('gsv_blog'); $np = ['tarifs', 'achats-assistes-usa'];
+foreach ($np as $s) if (get_post_status($ids[$s]['id']) !== 'draft' || md5(get_post_meta($ids[$s]['id'], '_elementor_data', true)) !== $ids[$s]['md5']) return ['refus' => $s];
+$neufs = array_map(fn($s) => $ids[$s]['id'], $np); $avant = []; $prets = []; $r = [];
+$lien = ['_id' => substr(md5('Achats assistés'), 0, 7), 'text' => 'Achats assistés', 'selected_icon' => ['value' => '', 'library' => ''], 'link' => ['url' => home_url('/achats-assistes-usa/'), 'is_external' => '', 'nofollow' => '', 'custom_attributes' => '']];
+foreach (array_unique(array_merge([16, 3], array_column($ids, 'id'), [$o['article']['id'], $o['categorie']['id']])) as $id) { $brut = get_post_meta($id, '_elementor_data', true); $d = json_decode($brut, true); if (!$d) return ['refus' => 'lecture ' . $id]; if (!in_array($id, $neufs)) $avant[$id] = $brut; $n = ['menu' => 0, 'pied' => 0, 'ajout' => 0, 'serv' => 0];
+  $w = function (&$e) use (&$w, &$n, $lien) { foreach ($e as &$x) {
+      if (($x['widgetType'] ?? '') === 'icon-list' && preg_match('/gv-(nav|pn)( |$)/', $x['settings']['_css_classes'] ?? '', $m)) { $l = []; foreach ($x['settings']['icon_list'] as $i) { if ($i['text'] === 'Tarifs & Plans') { $i['link']['url'] = home_url('/tarifs/'); $n[$m[1] === 'nav' ? 'menu' : 'pied']++; } $l[] = $i; if ($m[1] === 'pn' && $i['text'] === 'Regroupement de colis') { $l[] = $lien; $n['ajout']++; } } $x['settings']['icon_list'] = $l; }
+      if (strpos($x['settings']['css_classes'] ?? '', 'gv-serv') !== false && strpos(json_encode($x, JSON_UNESCAPED_UNICODE), 'Personal Shopper') !== false) { $q = function (&$f) use (&$q, &$n) { foreach ($f as &$y) { if (($y['widgetType'] ?? '') === 'button' && ($y['settings']['text'] ?? '') === 'En savoir plus') { $y['settings']['link']['url'] = home_url('/achats-assistes-usa/'); $n['serv']++; } if (!empty($y['elements'])) $q($y['elements']); } }; $q($x['elements']); }
+      if (!empty($x['elements'])) $w($x['elements']); } }; $w($d);
+  if ($n !== ['menu' => 1, 'pied' => 1, 'ajout' => 1, 'serv' => $id === 16 ? 1 : 0]) return ['refus' => [$id, $n]]; $prets[$id] = $d; }
+if (!get_option('gsv_avant_tarifs')) update_option('gsv_avant_tarifs', $avant, false);
+foreach ($prets as $id => $d) { update_post_meta($id, '_elementor_data', wp_slash(wp_json_encode($d))); $r[$id] = json_decode(get_post_meta($id, '_elementor_data', true), true) === $d; }
+foreach ($neufs as $id) { $z = wp_update_post(['ID' => $id, 'post_status' => 'publish'], true); if (is_wp_error($z)) return $z->get_error_message(); $r[] = [get_post_status($id), get_permalink($id)]; }
+foreach (array_keys($prets) as $id) { delete_post_meta($id, '_elementor_element_cache'); clean_post_cache($id); } \Elementor\Plugin::$instance->files_manager->clear_cache(); do_action('litespeed_purge_all'); return $r;

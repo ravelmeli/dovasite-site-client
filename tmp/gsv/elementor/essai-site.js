@@ -6,6 +6,9 @@ if(u==='/faq/'){await p.fill('#cq','douane');o.rech=await p.locator('.cq p').inn
 if(u.includes('adresse')){await p.locator('.ga input[value=BAF]').check({force:true});o.v=await p.locator('.et [data-c=v]').innerText()}
 if(u==='/'){if(w<1240)await p.locator('.gv-burger a').click();await p.waitForTimeout(400);await p.locator('.gv-nav a',{hasText:'Guide Adresse'}).click();await p.waitForLoadState();o.menu=p.url();}
 o.cartes=await p.locator('.elementor-post').count();if(u.includes('regroup')){await p.fill('#dt','2027-02-01');o.dt=await p.locator('.dt p').innerText()}
+o.nav=await p.locator('.gv-nav a',{hasText:'Tarifs & Plans'}).first().getAttribute('href');o.pied=await p.locator('.gv-pn a').count();
+if(u==='/tarifs/'){await p.locator('.ca input[value=High-Tech]').check({force:true});await p.locator('.ca-b').click();await p.waitForTimeout(400);o.rep=await p.locator('#contact [name="form_fields[details]"]').inputValue();await p.fill('#contact [name="form_fields[nom]"]','Essai');await p.fill('#contact [name="form_fields[tel]"]','+237 600');const q=p.waitForRequest(r=>r.method()==='POST'&&/admin-ajax/.test(r.url()),{timeout:5000}).catch(()=>null);await p.click('#contact button[type=submit]');o.form=await q?'part (bloqué)':'NE PART PAS'}
+if(u.includes('achats')){await p.fill('#aa-p','100');o.s=await p.locator('[data-a=s]').innerText()}
 if(u==='/blog/'){o.date=await p.locator('.elementor-post-date').first().innerText();await p.locator('.elementor-post__title a').first().click();await p.waitForLoadState();o.va=p.url()}
 console.log(u,w,JSON.stringify(o),er);await p.close()};let k=0;await Promise.all([1,2,3,4].map(async()=>{while(k<jobs.length)await un(jobs[k++])}));
 const q=await b.newPage();await q.goto(S+'/robots.txt');const base=[...new Set([...liens].map(x=>x.split('#')[0]))];for(const x of base){const r=await q.request.get(x);console.log('LIEN',r.status(),x)}await b.close()})()
