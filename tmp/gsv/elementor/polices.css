@@ -1,0 +1,4 @@
+/* Polices du site, liens d'article */
+.gv.gv .elementor-icon-list-item .elementor-icon-list-text.elementor-icon-list-text,.gv.gv .elementor-widget-post-info .elementor-icon-list-item *,.gv.gv .elementor-post__excerpt p,.gv.gv .elementor-post__meta-data span,.gv.gv select option{font-family:"DM Sans",sans-serif}
+.gv.gv .elementor-post__title.elementor-post__title a,.gv.gv .elementor-widget-icon-box .elementor-icon-box-title.elementor-icon-box-title a{font-family:"Plus Jakarta Sans",sans-serif;font-weight:inherit}
+.gv.gv .gv-inf.gv-inf .elementor-icon-list-item a{color:var(--j);font-weight:700;text-decoration:underline;text-underline-offset:4px}

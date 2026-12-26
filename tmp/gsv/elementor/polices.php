@@ -1,0 +1,6 @@
+// Remet les polices du site (Elementor imposait Roboto) et raccourcit le bouton des services. Le bloc CSS commence par le repère ci-dessous.
+$m = "/* Polices du site, liens d'article */"; $o = get_option('gsv_blog'); $r = [];
+foreach (array_unique(array_merge([16, 3], array_column(get_option('gsv_pages'), 'id'), [$o['article']['id'], $o['categorie']['id']])) as $id) { $s = get_post_meta($id, '_elementor_page_settings', true); if (empty($s['custom_css'])) return ['refus' => $id];
+  $s['custom_css'] = rtrim(explode($m, $s['custom_css'])[0]) . "\n" . preg_replace('/\.gv(?![\w-])/', '.elementor-' . $id, $in['css']); update_post_meta($id, '_elementor_page_settings', wp_slash($s)); delete_post_meta($id, '_elementor_css'); delete_post_meta($id, '_elementor_element_cache'); clean_post_cache($id); $r[$id] = get_post_meta($id, '_elementor_page_settings', true) === $s; }
+$d = json_decode(get_post_meta(16, '_elementor_data', true), true); $n = 0; array_walk_recursive($d, function (&$v, $k) use (&$n) { if ($k === 'text' && in_array($v, ['Voir le regroupement', 'Voir le fret aérien'], true)) { $v = 'En savoir plus'; $n++; } }); if ($n === 3) update_post_meta(16, '_elementor_data', wp_slash(wp_json_encode($d)));
+\Elementor\Plugin::$instance->files_manager->clear_cache(); do_action('litespeed_purge_all'); return [$r, $n];
