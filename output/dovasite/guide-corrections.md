@@ -59,3 +59,18 @@ Les scripts utilisés sont dans `tmp/dovasite/`.
 - Modifiés : méga menu 2682, page Services 1612, `mu-plugins/dovasite-menu.php`. Source : `tmp/dovasite/menu-ia/` (le script `menu/construire.py` est antérieur à ces ajouts).
 - Copie d'avant des trois : option `dv_avant_menu_services_2`.
 - Sites de référence du client : voir `inspirations.md`.
+
+## Pause du 26 décembre 2026 : où reprendre
+
+Le client met dovasite.com en pause pour un autre site. Rien n'est à moitié publié.
+
+**Prêt, pas en ligne :** calculateur de prix, `tmp/dovasite/page-calculateur/`. Avant de publier :
+1. L'identité visuelle (60 000 FCFA) comprend-elle le logo (20 000 FCFA) ?
+2. Le mois de maintenance des formules est-il le même service que la maintenance à 10 000 FCFA par mois ?
+3. Accord du client pour publier et ajouter au menu Services, dans « Tarifs ».
+
+**Attendu du client :** réception des deux e-mails « ESSAI » sur contact@dovasite.com ; adresses des sites avocat, restaurant et boutique (captures en anglais à refaire) ; liens des réseaux sociaux ; informations légales.
+
+**Idées suivantes :** pages par métier, page SEO et GEO, page Migration, vitesse sur téléphone, page vide « Note » (2674).
+
+**À la fin du projet :** révoquer le mot de passe d'application.
