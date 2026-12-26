@@ -1,6 +1,8 @@
 /* Place des photos réservée, couleur des titres stable au survol */
 .gv .gv-ph{aspect-ratio:4/3;width:100%}.gv .gv-si .gv-ph{aspect-ratio:16/9.4}.gv .gv-ph img{height:100%}
 .gv .elementor-widget-icon-box:has(:hover) .elementor-icon-box-title{color:var(--b)}.gv .gv-stat.elementor-widget-icon-box:has(:hover) .elementor-icon-box-title{color:#fff}.gv .gv-note .elementor-widget-icon-box:has(:hover) .elementor-icon-box-title{color:#fff}.gv .gv-cert.elementor-widget-icon-box:has(:hover) .elementor-icon-box-title{color:#fff}.gv .gv-co.elementor-widget-icon-box:has(:hover) .elementor-icon-box-title{color:#fff}
+/* Styles Elementor dans la page : ces règles doivent rester prioritaires */
+.gv.gv .elementor-widget-icon-box:not(.gv-et) .elementor-icon-box-wrapper{flex-direction:row;align-items:flex-start;text-align:start}.gv.gv .gv-lh .elementor-icon-list-text{padding-inline-start:8px}.gv.gv .gv-ok .elementor-icon-list-text{padding-inline-start:10px}.gv.gv .gv-ok .elementor-icon-list-icon svg{margin-top:5px}.gv.gv .gv-faq .e-n-accordion-item{margin-bottom:11px}
 /* Animations */
 @media(prefers-reduced-motion:no-preference){
 @keyframes gvm{from{opacity:0;translate:0 26px}}@keyframes gvz{from{scale:1.09}}@keyframes gvp{0%{box-shadow:0 5px 16px #06183855,0 0 0 0 #0b8f4488}70%,to{box-shadow:0 5px 16px #06183855,0 0 0 20px #0b8f4400}}@keyframes gvs{to{scale:1 1}}
