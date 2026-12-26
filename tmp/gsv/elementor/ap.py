@@ -30,5 +30,5 @@ for u in set(re.findall(r'<img[^>]*\ssrc="([^"]+)"',h)): h=h.replace(u,data(u,'i
 h=h.replace(' e-parent"',' e-parent e-lazyloaded"')
 stop="document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();var b=e.target.querySelector('button[type=submit],button');if(b){var t=b.innerHTML;b.textContent='Aperçu : envoi désactivé';setTimeout(function(){b.innerHTML=t},2200)}},true);"
 h=h.replace('</head>',lambda m:'<style>'+css+'</style></head>') if False else h.replace('</head>','<style>'+css+'</style></head>')
-h=h.replace('</body>','<script>'+stop+open(E+'page.js').read()+open(E+'animer.js').read()+open(E+'faq.js').read()+open(E+'etiquette.js').read()+open(E+'date.js').read()+'</script></body>')
+h=h.replace('</body>','<script>'+stop+open(E+'page.js').read()+open(E+'animer.js').read()+open(E+'faq.js').read()+open(E+'etiquette.js').read()+open(E+'date.js').read()+open(E+'achat.js').read()+'</script></body>')
 open('GSV-page-'+sys.argv[2]+'.html','w').write(h); print(len(h)//1024,'Ko','reste externe:',set(re.findall(r'(?:src|url\()["=]*(https?://[^"\')]+)',h)))
