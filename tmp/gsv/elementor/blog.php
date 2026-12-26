@@ -1,0 +1,24 @@
+// Crée ou met à jour en BROUILLON les modèles Elementor (article, catégorie) et les articles. Rien n'est appliqué au site : les conditions sont posées à la publication.
+$a = json_decode(get_post_meta(16, '_elementor_data', true), true); $b = []; foreach ($a as $x) $b[strtok($x['settings']['css_classes'] ?? '', ' ')] = $x;
+foreach (['gv-haut', 'gv-barre', 'gv-pied', 'gv-modal', 'gv-outils'] as $k) if (empty($b[$k])) return ['refus' => $k];
+$cherche = function ($e, $c) use (&$cherche) { foreach ($e as $x) { if (preg_match('/(^| )' . $c . '( |$)/', $x['settings']['css_classes'] ?? '')) return $x; if ($r = $cherche($x['elements'] ?? [], $c)) return $r; } return null; };
+$fiche = $cherche($a, 'gv-fiche'); if (!$fiche) return ['refus' => 'fiche'];
+$css16 = get_post_meta(16, '_elementor_page_settings', true)['custom_css']; $im = get_option('gsv_images'); $o = get_option('gsv_blog', []); $uid = get_users(['role' => 'administrator', 'number' => 1, 'fields' => 'ID'])[0]; $cat = get_term_by('slug', 'import-export', 'category'); if (!$cat) return ['refus' => 'catégorie']; $out = ['liens' => get_option('permalink_structure')]; $n = 0x6800000;
+  $neuf = function ($e, $commun) use (&$neuf, &$n, $fiche, $im) {
+    if (isset($e['CLONE'])) return $neuf($fiche, true);
+    $e['id'] = $e['FIXE'] ?? dechex($n++); unset($e['FIXE']); $s = &$e['settings'];
+    if (isset($s['image']) && !is_int($s['image']['id']) && strpos((string) $s['image']['id'], 'IMGID:') === 0) { $i = (int) $im[substr($s['image']['id'], 6)]; $s['image'] = ['id' => $i, 'url' => wp_get_attachment_url($i), 'alt' => $s['image']['alt'] ?? '']; }
+    if ($commun) { array_walk_recursive($s, function (&$v, $k) { if ($k === 'url' && is_string($v) && preg_match('/^#(?!menu|hero|notifier|fermer)/', $v)) $v = home_url('/') . $v; });
+      if (($e['widgetType'] ?? '') === 'image' && strpos($s['_css_classes'] ?? '', 'gv-logo-i') !== false) { $s['link_to'] = 'custom'; $s['link'] = ['url' => home_url('/'), 'is_external' => '', 'nofollow' => '', 'custom_attributes' => '']; } }
+    $e['elements'] = array_map(fn($x) => $neuf($x, $commun), $e['elements'] ?? []); $e['isInner'] = $e['elType'] === 'container' && ($e['_p'] ?? true); return $e; };
+foreach ($in['modeles'] as $m) { $k = $m['cle']; $id = (int) ($o[$k]['id'] ?? 0); if ($id && (get_post_status($id) !== 'draft' || md5(get_post_meta($id, '_elementor_data', true)) !== $o[$k]['md5'])) { $out[$k] = 'refus : publié ou modifié'; continue; }
+  $d = array_merge(array_map(fn($x) => $neuf($b[$x], true), ['gv-haut', 'gv-barre']), array_map(fn($x) => $neuf($x, false), $m['data']), array_map(fn($x) => $neuf($b[$x], true), ['gv-pied', 'gv-modal', 'gv-outils'])); foreach ($d as &$x) $x['isInner'] = false; unset($x);
+  if (!$id) { $id = wp_insert_post(['post_type' => 'elementor_library', 'post_status' => 'draft', 'post_title' => $m['titre'], 'post_author' => $uid], true); if (is_wp_error($id)) return $id->get_error_message(); }
+  wp_set_object_terms($id, $m['type'], 'elementor_library_type'); foreach (['_elementor_edit_mode' => 'builder', '_elementor_template_type' => $m['type'], '_elementor_version' => ELEMENTOR_VERSION] as $q => $v) update_post_meta($id, $q, $v);
+  update_post_meta($id, '_elementor_data', wp_slash(wp_json_encode($d))); update_post_meta($id, '_elementor_page_settings', wp_slash(['page_template' => 'elementor_canvas', 'custom_css' => str_replace('.elementor-16', '.elementor-' . $id, $css16) . "\n" . preg_replace('/\.gv(?![\w-])/', '.elementor-' . $id, $in['css'])]));
+  delete_post_meta($id, '_elementor_element_cache'); delete_post_meta($id, '_elementor_css'); $o[$k] = ['id' => $id, 'md5' => md5(get_post_meta($id, '_elementor_data', true))]; update_option('gsv_blog', $o, false); $out[$k] = [$id, get_post_status($id)]; }
+foreach ($in['articles'] as $x) { $k = $x['slug']; $id = (int) ($o['articles'][$k]['id'] ?? 0); if ($id && (get_post_status($id) !== 'draft' || md5(get_post_field('post_content', $id, 'raw')) !== $o['articles'][$k]['md5'])) { $out[$k] = 'refus : publié ou modifié'; continue; }
+  $p = ['post_type' => 'post', 'post_status' => 'draft', 'post_title' => $x['titre'], 'post_name' => $k, 'post_content' => $x['html'], 'post_excerpt' => $x['desc'], 'post_author' => $uid, 'post_category' => [$cat->term_id], 'comment_status' => 'closed']; if ($id) $p['ID'] = $id;
+  $id = $id ? wp_update_post(wp_slash($p), true) : wp_insert_post(wp_slash($p), true); if (is_wp_error($id)) return $id->get_error_message(); set_post_thumbnail($id, (int) $im[$x['image']]);
+  update_post_meta($id, 'rank_math_title', $x['seo']); update_post_meta($id, 'rank_math_description', $x['desc']); $o['articles'][$k] = ['id' => $id, 'md5' => md5(get_post_field('post_content', $id, 'raw'))]; update_option('gsv_blog', $o, false); $out[$k] = [$id, get_post_status($id), get_post_field('post_name', $id)]; }
+return $out;

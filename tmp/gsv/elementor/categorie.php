@@ -1,0 +1,5 @@
+// Crée « Import Export », la met par défaut, puis supprime « Uncategorized » (demandé). Les articles de l'ancienne catégorie passent dans la nouvelle.
+$t = get_term_by('slug', 'import-export', 'category'); if (!$t) { $r = wp_insert_term('Import Export', 'category', ['slug' => 'import-export', 'description' => 'Conseils pour acheter aux États-Unis, expédier et recevoir vos colis au Cameroun.']); if (is_wp_error($r)) return $r->get_error_message(); $id = $r['term_id']; } else $id = $t->term_id;
+$u = get_term_by('slug', 'uncategorized', 'category'); $dedans = $u ? array_map(fn($p) => [$p->ID, $p->post_title, $p->post_status], get_posts(['category' => $u->term_id, 'post_status' => 'any', 'numberposts' => -1])) : [];
+update_option('default_category', $id); $s = $u ? wp_delete_term($u->term_id, 'category') : 'absente';
+return ['nouvelle' => $id, 'contenait' => $dedans, 'suppression' => $s, 'defaut' => get_option('default_category'), 'reste' => array_map(fn($x) => [$x->term_id, $x->name, $x->slug], get_terms(['taxonomy' => 'category', 'hide_empty' => false]))];
