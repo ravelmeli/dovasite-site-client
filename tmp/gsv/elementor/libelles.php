@@ -1,0 +1,5 @@
+// Chaque libellé de formulaire vise la case de son propre formulaire (les deux formulaires partagent les mêmes identifiants). Ajout dans le script gv-js de chaque page ; pour revenir en arrière, retirer $in['ajout'].
+$r = []; foreach (array_merge([16, 3], array_column(get_option('gsv_pages'), 'id')) as $id) { $d = json_decode(get_post_meta($id, '_elementor_data', true), true); $n = 0;
+  $w = function (&$e) use (&$w, &$n, $in) { foreach ($e as &$x) { $h = $x['settings']['html'] ?? ''; if (($x['widgetType'] ?? '') === 'html' && strpos($h, 'window.gvPret') && substr_count($h, $in['repere']) === 1 && strpos($h, 'gv-lib') === false) { $x['settings']['html'] = str_replace($in['repere'], $in['ajout'] . $in['repere'], $h); $n++; } if (!empty($x['elements'])) $w($x['elements']); } }; $w($d);
+  if ($n !== 1) return ['refus' => [$id, $n], 'fait' => $r]; update_post_meta($id, '_elementor_data', wp_slash(wp_json_encode($d))); $r[$id] = json_decode(get_post_meta($id, '_elementor_data', true), true) === $d; delete_post_meta($id, '_elementor_element_cache'); clean_post_cache($id); }
+do_action('litespeed_purge_all'); return $r;
