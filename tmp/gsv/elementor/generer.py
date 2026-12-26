@@ -97,7 +97,7 @@ pied = C('gv-pied', C('gv-w', C('gv-p4', C('gv-col', LOGO('gv-lb'), T('Nous assu
     C('gv-col', H('Navigation', 'gv-pt1', 'h2'), LI('gv-pn', NAV, None))),
     C('gv-l gv-bas', T('© 2026 GSV Business Solutions. Tous droits réservés.'), LI('gv-lh', [('Assistance WhatsApp', WA, ('whatsapp', 'fa-brands')), ('Haut de page', '#hero', 'arrow-up')]))), tag='footer')
 flot = W('button', 'gv-flot', text='WhatsApp', link=L(WA + '?text=Bonjour%20GSV%2C%20je%20voudrais%20des%20informations.', 'on'), selected_icon=I('whatsapp', 'fa-brands'))
-page = [haut, barre, hero, cartes, guide, apropos, chiffres, services, calc, suivi, pourquoi, tarifs, marques, defile, avis, faq, contact, pied, modal, C('gv-outils', flot, W('html', 'gv-js', html='<script>' + lire('page.js') + '</script>'))]
+page = [haut, barre, hero, cartes, guide, apropos, chiffres, services, calc, suivi, pourquoi, tarifs, marques, defile, avis, faq, contact, pied, modal, C('gv-outils', flot, W('html', 'gv-js', html='<script>' + lire('page.js') + lire('animer.js') + '</script>'))]
 def interne(e):
     for c in e['elements']:
         c['isInner'] = c['elType'] == 'container'; interne(c)
