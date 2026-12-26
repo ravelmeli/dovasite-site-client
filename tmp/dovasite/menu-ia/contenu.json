@@ -1,0 +1,6 @@
+{"cat":{"titre":"IA et automatisation","sous":"Agents et assistants","icone":"fas fa-project-diagram","lien":"https://dovasite.com/services/#agents-ia"},
+"fiches":[["agents-ia","Agents IA","Un agent prend en charge des tâches répétitives : trier les demandes, préparer une réponse ou un devis. Vous gardez la validation."],
+["assistant-ia","Assistant WhatsApp et site","Il répond aux questions fréquentes de vos clients, même la nuit, et vous passe la main quand il le faut."],
+["automatisations","Automatisations","Formulaires, rappels et e-mails partent tout seuls, pour gagner du temps chaque jour."]],
+"chat":"<p class=\"q\">Bonsoir, vous livrez à Bafoussam ?</p><p class=\"r\">Bonsoir ! Oui, nous livrons à Bafoussam. Quel article vous intéresse ?</p><p class=\"q\">La robe en taille M</p><p class=\"r\">Elle est disponible. Je transmets votre demande à l'équipe.</p>",
+"note":"Conversation d'exemple, à 22 h 40."}
