@@ -5,4 +5,6 @@ if (!$wp_query->have_posts()) { $p = get_post($id); $wp_query->posts = [$p]; $wp
 $post = get_post($id); setup_postdata($post); show_admin_bar(false);
 $e = \Elementor\Plugin::$instance; $e->frontend->init(); $e->documents->switch_to_document($e->documents->get($id));
 ob_start(); include ELEMENTOR_PATH . 'modules/page-templates/templates/canvas.php'; $h = ob_get_clean();
+$css = \Elementor\Core\Files\CSS\Post::create($id)->get_content();
+$h = str_replace('</head>', '<style id="css-page">' . $css . '</style></head>', $h);
 return base64_encode(gzencode($h, 9));
