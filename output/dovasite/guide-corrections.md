@@ -40,3 +40,9 @@ Les scripts utilisés sont dans `tmp/dovasite/`.
 - Les textes des 5 métiers, les questions et le mur de sites se modifient dans `page.js`. Les prix des packs se modifient dans `page.html`, et aussi dans les réponses de `page.js`.
 - Images ajoutées à la médiathèque : 2686 à 2694.
 - Retour en arrière : option WordPress `dv_avant_page_v3` (contenu, réglages, modèle de page et texte de l'ancienne version). Les liens d'avant la publication sont dans `dv_avant_publication`.
+
+## Retrait de Prolitcam et défilement du menu (26 décembre 2026)
+
+- Prolitcam n'est plus montré sur dovasite.com (demande du client) : carte de l'accueil, image et lien « Élevage » du méga menu, mur et exemple « Élevage » de la page Création de site. Ne pas le remettre. Les images restent seulement dans la médiathèque. Copie d'avant : option `dv_avant_retrait_prolitcam`.
+- Menu du téléphone : le panneau ne défilait pas (`overflow:hidden` de Royal Addons). Corrigé dans `mu-plugins/dovasite-menu.php`. Copie d'avant : option `dv_avant_menu_defilement`.
+- Aperçu Boutique en ligne : section Prolitcam retirée, page pas encore publiée.

@@ -76,6 +76,7 @@ add_action('wp_head', function () {
 @media(max-width:767px){#dvm-w{display:none}}
 @media(prefers-reduced-motion:reduce){.dvm .dvm-rail.e-con,.dvm .dvm-pan.on.e-con{animation:none}#dvm-w{transition:none}}
 .dv-li{position:relative}.dv-plus{position:absolute!important;right:4px;top:4px;width:44px;height:40px;background:none!important;border:0!important;color:#fff!important;font-size:24px!important;line-height:1!important;padding:0!important;cursor:pointer}
+.wpr-mobile-mega-menu-wrap:has(.dvm-mb){overflow-x:hidden!important;overflow-y:auto!important;max-height:100dvh;padding-bottom:120px!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.wpr-active-menu-item~.dv-plus{color:#111!important}
 .dvm-mb{padding:6px 0 10px}.dvm-mb[hidden],.dvm-mb div[hidden]{display:none}
 .dvm-mb button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;margin:0 0 8px;padding:10px 16px;border:0;border-radius:14px;background:#333b33;color:#fff;font:600 15px/1.25 Syne,sans-serif;text-align:left;cursor:pointer}
 .dvm-mb button:after{content:"+";font-size:20px;line-height:1}.dvm-mb button[aria-expanded=true]{background:#CEF043;color:#111}.dvm-mb button[aria-expanded=true]:after{content:"−"}
