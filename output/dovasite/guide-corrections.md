@@ -46,3 +46,9 @@ Les scripts utilisés sont dans `tmp/dovasite/`.
 - Prolitcam n'est plus montré sur dovasite.com (demande du client) : carte de l'accueil, image et lien « Élevage » du méga menu, mur et exemple « Élevage » de la page Création de site. Ne pas le remettre. Les images restent seulement dans la médiathèque. Copie d'avant : option `dv_avant_retrait_prolitcam`.
 - Menu du téléphone : le panneau ne défilait pas (`overflow:hidden` de Royal Addons). Corrigé dans `mu-plugins/dovasite-menu.php`. Copie d'avant : option `dv_avant_menu_defilement`.
 - Aperçu Boutique en ligne : section Prolitcam retirée, page pas encore publiée.
+
+## Page Boutique en ligne publiée (26 décembre 2026)
+
+- Page 2695 : https://dovasite.com/boutique-en-ligne-cameroun/ (modèle `elementor_canvas`, conteneur `dbf0001`, widget HTML `dbf0002`). Source : `tmp/dovasite/page-boutique/`.
+- Le lien « Boutique en ligne » du menu Services (2682) y mène. Copie du menu d'avant : option `dv_avant_page_boutique`.
+- Pour revenir en arrière : remettre le menu depuis cette option, puis passer la page 2695 en brouillon.
