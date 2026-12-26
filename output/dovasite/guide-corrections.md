@@ -52,3 +52,10 @@ Les scripts utilisés sont dans `tmp/dovasite/`.
 - Page 2695 : https://dovasite.com/boutique-en-ligne-cameroun/ (modèle `elementor_canvas`, conteneur `dbf0001`, widget HTML `dbf0002`). Source : `tmp/dovasite/page-boutique/`.
 - Le lien « Boutique en ligne » du menu Services (2682) y mène. Copie du menu d'avant : option `dv_avant_page_boutique`.
 - Pour revenir en arrière : remettre le menu depuis cette option, puis passer la page 2695 en brouillon.
+
+## Nouveaux services dans le menu et sur la page Services (26 décembre 2026)
+
+- Ajoutés : Migration de site, Accompagnement GEO, Netlinking, Audits (technique, sémantique, concurrentiel), rubrique « IA et automatisation ». « SEO et Google » devient « SEO et GEO ».
+- Modifiés : méga menu 2682, page Services 1612, `mu-plugins/dovasite-menu.php`. Source : `tmp/dovasite/menu-ia/` (le script `menu/construire.py` est antérieur à ces ajouts).
+- Copie d'avant des trois : option `dv_avant_menu_services_2`.
+- Sites de référence du client : voir `inspirations.md`.

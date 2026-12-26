@@ -26,3 +26,8 @@ Utiliser cette compétence pour les demandes liées au dossier **Site client**. 
 Dovasite, « Filiale de RAVKEN LLC » ; RAVKEN LLC est la partie contractante dans les modèles. Ravel Kenne Meli, CEO. Contacts publics : contact@dovasite.com, dovasite.com, +237 656 877 350 et +1 315 227 2903. Fond blanc, vert Dovasite, logo au lettrage noir si disponible ; certains contrats internes portent simplement l’en-tête RAVKEN LLC. Ne pas recopier dans cette mémoire les pièces fiscales, identifiants d’accès ou coordonnées privées des prospects. Les fichiers existants restent les sources de détail.
 
 Ne pas assimiler la rédaction d’une offre à une autorisation de l’envoyer, de publier un site ou de mettre à jour un contrat signé.
+
+
+## Site dovasite.com
+
+Avant de créer ou de réorganiser une page ou un menu de dovasite.com, lire `output/dovasite/inspirations.md` (les trois sites de référence du client et ce qu'il faut en retenir) et `output/dovasite/guide-corrections.md` (ce qui est en ligne et comment revenir en arrière). Montrer un aperçu avant toute publication.
