@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --color-navy: #0B2A63;
+    --color-navy-dark: #061838;
+    --color-navy-light: #15459E;
+    --color-gold: #FAB71A;
+    --color-green: #16A34A;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: #334155;
+    background-color: #F8FAFC;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: #0B2A63;
+  }
+}
+
+@keyframes marquee-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+@keyframes float-plane {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 35s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 35s linear infinite;
+}
+
+.animate-float {
+  animation: float-plane 5s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B2A63;
+}
+::-webkit-scrollbar-thumb {
+  background: #FAB71A;
+  border-radius: 4px;
+}
+
+
+section[id] { scroll-margin-top: 72px; }
+@media (max-width: 639px) {
+  .gsv-logo > div { gap: 8px; }
+  .gsv-logo > div > div + div > div { flex-direction: column; align-items: flex-start; gap: 3px; }
+  .gsv-logo > div > div + div > div span + span { font-size: 11px; letter-spacing: .02em; white-space: nowrap; }
+  .gsv-logo > div > div + div > span { display: none; }
+}

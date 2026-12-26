@@ -1,0 +1,3 @@
+src/assets/images/*.jpg
+node_modules
+dist
