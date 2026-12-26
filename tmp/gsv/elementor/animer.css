@@ -35,3 +35,5 @@
 .gv .gv-etapes.gv-route:after{left:24px;top:24px;bottom:40px;width:2px;height:auto;scale:1 0}.gv .gv-etapes.gv-part:after{scale:1 1}
 .gv .gv-avion{left:25px;top:24px}.gv .gv-avion svg{rotate:90deg}.gv .gv-part .gv-avion{animation-name:gvw}@keyframes gvw{0%{top:24px;opacity:1}46%,to{top:calc(100% - 40px);opacity:1}50%,to{opacity:0}}
 }
+/* Phrase sous les formulaires */
+.gv.gv .gv-conf.elementor-widget-text-editor{margin-top:12px;font-size:14px;line-height:1.5;color:#475569}.gv.gv .gv-conf a{color:#15459E;text-decoration:underline;text-underline-offset:3px}
