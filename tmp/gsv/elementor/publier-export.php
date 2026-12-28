@@ -1,0 +1,15 @@
+// Publie Cameroun -> USA (version sur devis), ajoute son lien en bas de toutes les pages, règle Rank Math et llms.txt. Copie dans gsv_avant_export.
+$ids = get_option('gsv_pages'); $o = get_option('gsv_blog'); $sl = 'envoi-colis-cameroun-usa'; $np = (int) $ids[$sl]['id']; $brut = get_post_meta($np, '_elementor_data', true);
+if ($np !== 57 || get_post_status($np) !== 'draft' || md5($brut) !== $ids[$sl]['md5']) return ['refus' => 'brouillon'];
+if (strpos($brut, 'gv-prov') !== false || strpos($brut, 'class=\"ex\"') !== false || strpos($brut, 'Sur devis') === false) return ['refus' => 'prix exemple'];
+$lien = ['_id' => substr(md5('Cameroun USA'), 0, 7), 'text' => 'Envoi Cameroun → USA', 'selected_icon' => ['value' => '', 'library' => ''], 'link' => ['url' => home_url("/$sl/"), 'is_external' => '', 'nofollow' => '', 'custom_attributes' => '']]; $avant = []; $prets = []; $r = [];
+foreach (array_unique(array_merge([16, 3], array_column($ids, 'id'), [$o['article']['id'], $o['categorie']['id']])) as $id) { $b = get_post_meta($id, '_elementor_data', true); $d = json_decode($b, true); if (!$d) return ['refus' => 'lecture ' . $id]; if ($id != $np) $avant[$id] = $b; $n = 0;
+  $w = function (&$e) use (&$w, &$n, $lien) { foreach ($e as &$x) { if (($x['widgetType'] ?? '') === 'icon-list' && preg_match('/gv-pn( |$)/', $x['settings']['_css_classes'] ?? '')) { $l = []; foreach ($x['settings']['icon_list'] as $i) { $l[] = $i; if ($i['text'] === 'Achats assistés') { $l[] = $lien; $n++; } } $x['settings']['icon_list'] = $l; } if (!empty($x['elements'])) $w($x['elements']); } }; $w($d);
+  if ($n !== 1) return ['refus' => [$id, $n]]; $prets[$id] = $d; }
+$t = get_option('rank-math-options-titles'); $g = get_option('rank-math-options-general'); if (!is_array($t) || !is_array($g)) return ['refus' => 'rank math'];
+if (!get_option('gsv_avant_export')) add_option('gsv_avant_export', ['pages' => $avant, 'titles' => $t, 'general' => $g], '', false);
+foreach ($prets as $id => $d) { update_post_meta($id, '_elementor_data', wp_slash(wp_json_encode($d))); $r[$id] = json_decode(get_post_meta($id, '_elementor_data', true), true) === $d; }
+$t['organization_description'] = $in['t']['organization_description']; update_option('rank-math-options-titles', $t); foreach (['llms_summary', 'llms_extra_content'] as $k) $g[$k] = $in['g'][$k]; update_option('rank-math-options-general', $g);
+update_post_meta($np, 'rank_math_focus_keyword', $in['k'][$np]); update_post_meta($np, 'rank_math_schema_Service', wp_slash($in['s'][$np]));
+$z = wp_update_post(['ID' => $np, 'post_status' => 'publish'], true); if (is_wp_error($z)) return $z->get_error_message(); $r[] = [get_post_status($np), get_permalink($np)];
+foreach (array_keys($prets) as $id) { delete_post_meta($id, '_elementor_element_cache'); clean_post_cache($id); } if (class_exists('\RankMath\Sitemap\Cache')) \RankMath\Sitemap\Cache::invalidate_storage(); \Elementor\Plugin::$instance->files_manager->clear_cache(); do_action('litespeed_purge_all'); return $r;

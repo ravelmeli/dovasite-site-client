@@ -1,6 +1,6 @@
 import re,json,subprocess,html
 from concurrent.futures import ThreadPoolExecutor
-U=['','contact/','a-propos/','faq/','adresse-usa-colis-cameroun/','tarifs/','achats-assistes-usa/','fret-aerien-usa-cameroun/','regroupement-colis-usa/','blog/','acheter-sur-amazon-depuis-le-cameroun/','prix-envoi-colis-usa-cameroun/','envoyer-telephone-ordinateur-cameroun/','category/import-export/','politique-de-confidentialite/']
+U=['','envoi-colis-cameroun-usa/','contact/','a-propos/','faq/','adresse-usa-colis-cameroun/','tarifs/','achats-assistes-usa/','fret-aerien-usa-cameroun/','regroupement-colis-usa/','blog/','acheter-sur-amazon-depuis-le-cameroun/','prix-envoi-colis-usa-cameroun/','envoyer-telephone-ordinateur-cameroun/','category/import-export/','politique-de-confidentialite/']
 def g(u): return subprocess.run(['curl','-sL','-w','\n%{http_code}','-A','Mozilla/5.0 Chrome/140.0','https://gsvbs.com/'+u],capture_output=True,text=True).stdout
 with ThreadPoolExecutor(4) as ex: H=list(ex.map(g,U))
 for u,h in zip(U,H):
