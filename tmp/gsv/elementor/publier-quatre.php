@@ -1,0 +1,8 @@
+// Publie Tarifs, FAQ, Contact, À propos avec les deux sens. Refuse tout si une page a changé depuis l'aperçu. Copie dans gsv_avant_quatre.
+$av = []; $f = get_post_meta(28, 'rank_math_schema_FAQPage', true); if (!is_array($f) || count($f['mainEntity']) !== 19) return ['refus' => 'schema faq'];
+foreach ($in['pages'] as $i => $p) { $b = get_post_meta($i, '_elementor_data', true); $s = get_post_meta($i, '_elementor_page_settings', true); if (get_post_status($i) !== 'publish' || json_decode($b, true) != $p['avant']) return ['refus' => $i]; if (empty($s['custom_css']) || strpos($s['custom_css'], "elementor-$i.elementor-$i .gv-ret") !== false) return ['refus css' => $i]; $av[$i] = ['donnees' => $b, 'reglages' => $s]; }
+if (!get_option('gsv_avant_quatre')) add_option('gsv_avant_quatre', ['pages' => $av, 'faq' => $f], '', false); $r = [];
+foreach ($in['pages'] as $i => $p) { $s = $av[$i]['reglages']; $s['custom_css'] .= "\n" . $p['css']; update_post_meta($i, '_elementor_page_settings', wp_slash($s)); update_post_meta($i, '_elementor_data', wp_slash(wp_json_encode($p['data'])));
+  $r[$i] = [json_decode(get_post_meta($i, '_elementor_data', true), true) == $p['data'], get_post_meta($i, '_elementor_page_settings', true) === $s]; delete_post_meta($i, '_elementor_element_cache'); clean_post_cache($i); }
+$f['mainEntity'] = array_merge($f['mainEntity'], $in['faq']); update_post_meta(28, 'rank_math_schema_FAQPage', wp_slash($f)); $r['faq'] = count(get_post_meta(28, 'rank_math_schema_FAQPage', true)['mainEntity']);
+\Elementor\Plugin::$instance->files_manager->clear_cache(); do_action('litespeed_purge_all'); return $r;
