@@ -1,0 +1,14 @@
+// Publie l'article Cameroun -> USA et met deux boutons dans le bandeau de fin du modèle d'article. Copie du modèle dans gsv_avant_article2.
+$o = get_option('gsv_blog'); $k = 'envoyer-colis-cameroun-etats-unis'; $a = (int) $o['articles'][$k]['id']; $m = (int) $o['article']['id'];
+if (get_post_status($a) !== 'draft' || md5(get_post_field('post_content', $a, 'raw')) !== $o['articles'][$k]['md5']) return ['refus' => 'article'];
+$b = get_post_meta($m, '_elementor_data', true); $s = get_post_meta($m, '_elementor_page_settings', true); $d = json_decode($b, true); $n = [0, 0]; if (!$d || empty($s['custom_css']) || strpos($s['custom_css'], 'gv-deux') !== false) return ['refus' => 'modèle'];
+$w = function (&$e) use (&$w, &$n) { foreach ($e as &$x) { $t = $x['settings'] ?? [];
+  if (($x['widgetType'] ?? '') === 'text-editor' && strpos($t['editor'], 'Créez votre adresse à Washington DC en une minute.') !== false) { $x['settings']['editor'] = '<p>Vers le Cameroun ou vers les États-Unis, commencez ici.</p>'; $n[0]++; }
+  if (($x['widgetType'] ?? '') === 'button' && ($t['text'] ?? '') === 'Créer mon adresse') { $y = $x; $y['id'] = '5f20001'; $y['settings']['text'] = 'Envoyer aux États-Unis'; $y['settings']['link']['url'] = '/envoi-colis-cameroun-usa/'; $x = ['id' => '5f20000', 'elType' => 'container', 'isInner' => true, 'settings' => ['content_width' => 'full', 'flex_direction' => 'row', 'css_classes' => 'gv-deux', 'html_tag' => 'div'], 'elements' => [$x, $y]]; $n[1]++; continue; }
+  if (!empty($x['elements'])) $w($x['elements']); } }; $w($d); if ($n !== [1, 1]) return ['refus' => $n];
+if (!get_option('gsv_avant_article2')) add_option('gsv_avant_article2', ['donnees' => $b, 'reglages' => $s], '', false);
+$c = ".elementor-$m.elementor-$m"; $s['custom_css'] .= "\n$c .gv-deux.e-con{display:flex;flex-flow:row wrap;gap:12px;width:auto;padding:0}$c .gv-deux>.gv-b{width:auto}@media(max-width:767px){{$c} .gv-deux.e-con,$c .gv-deux>.gv-b,$c .gv-deux .elementor-button{width:100%}}";
+update_post_meta($m, '_elementor_page_settings', wp_slash($s)); update_post_meta($m, '_elementor_data', wp_slash(wp_json_encode($d))); $r = [json_decode(get_post_meta($m, '_elementor_data', true), true) == $d];
+update_post_meta($a, 'rank_math_focus_keyword', 'envoyer un colis du Cameroun aux États-Unis'); $g = gmdate('Y-m-d H:i:s', time() - 60);
+$z = wp_update_post(['ID' => $a, 'post_status' => 'publish', 'edit_date' => true, 'post_date' => get_date_from_gmt($g), 'post_date_gmt' => $g], true); if (is_wp_error($z)) return $z->get_error_message(); $r[] = [get_post_status($a), get_permalink($a)];
+foreach ([$m, 36, $o['categorie']['id']] as $i) { delete_post_meta($i, '_elementor_element_cache'); clean_post_cache($i); } if (class_exists('\RankMath\Sitemap\Cache')) \RankMath\Sitemap\Cache::invalidate_storage(); \Elementor\Plugin::$instance->files_manager->clear_cache(); do_action('litespeed_purge_all'); return $r;
